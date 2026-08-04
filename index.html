@@ -176,8 +176,12 @@ header.nav{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.9);back
 .navcard .go{margin-top:16px;font-size:13px;font-weight:700;display:inline-flex;gap:6px}
 
 /* ===== company ===== */
-.ceo-grid{display:grid;grid-template-columns:320px 1fr;gap:40px;align-items:start}
+.ceo-grid{display:grid;grid-template-columns:300px 1fr;gap:44px;align-items:start}
 .ceo-photo{border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.ceo-facts{margin-top:24px;border-top:1px solid var(--line)}
+.ceo-facts>div{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--line-2);font-size:13.5px}
+.ceo-facts span{color:var(--faint)}
+.ceo-facts b{color:var(--ink);font-weight:600;text-align:right}
 .ceo-cap{padding:16px 18px;background:var(--panel);border-top:1px solid var(--line)}
 .ceo-cap .nm{font-family:var(--serif);font-size:24px}
 .ceo-cap .rl{font-size:13px;color:var(--faint);font-weight:600;margin-top:2px}
@@ -349,7 +353,8 @@ header.nav{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.9);back
 .cert-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center}
 
 /* ===== careers ===== */
-.care-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.care-grid{display:grid;grid-template-columns:1fr 340px;gap:48px;align-items:center}
+.care-grid .imgph{width:100%}
 .care-grid h3{font-family:var(--serif);font-size:clamp(24px,3vw,32px);font-weight:400;line-height:1.35;margin-bottom:16px}
 .care-grid p{color:var(--sub);font-size:15px;line-height:1.85;margin-bottom:14px}
 .care-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
@@ -466,6 +471,7 @@ footer.ft{background:#0B0B0B;color:rgba(255,255,255,.6);padding:56px 0 120px;fon
   .grades{grid-template-columns:1fr}
   .uni-grid,.opt-grid,.split,.fsplit,.care-grid,.cert-grid,.cafe{grid-template-columns:1fr}
   .cafe{gap:26px}
+  .care-grid{gap:28px}.care-grid .imgph{max-width:360px;margin:0 auto}
   .navcards{grid-template-columns:1fr}
   .ft-top{grid-template-columns:1fr 1fr}
 }
@@ -632,11 +638,6 @@ footer.ft{background:#0B0B0B;color:rgba(255,255,255,.6);padding:56px 0 120px;fon
           <div class="ceo-cap">
             <div class="nm">차서린</div>
             <div class="rl">대표이사 · Founder</div>
-            <div class="fx">
-              <div><span class="k">나이</span><span class="v">29세</span></div>
-              <div><span class="k">전공</span><span class="v">서비스경영 · 행동경제학</span></div>
-              <div><span class="k">이력</span><span class="v">대연호텔 전략기획실</span></div>
-            </div>
           </div>
         </div>
         <div class="ceo-msg">
@@ -645,6 +646,11 @@ footer.ft{background:#0B0B0B;color:rgba(255,255,255,.6);padding:56px 0 120px;fon
           <p>MAID는 청소·세탁·식사 준비뿐 아니라, 한 사람의 생활이 안정적으로 유지되는 모든 과정을 전문 서비스로 설계합니다. 모든 담당자는 교육과 검증을 거치며, 업무 과정은 기록되고 개선됩니다. 누군가의 집에 들어간다는 것은 그 사람의 생활을 책임진다는 뜻입니다.</p>
           <p>저는 진정한 가사도우미는 MAID여야만 한다고 믿습니다. 그것은 복장이나 호칭이 아니라, 고객이 안심하고 자신의 생활을 맡길 수 있는 하나의 기준을 의미합니다.</p>
           <div class="sign">차서린<small>메이드라이프 주식회사 대표이사</small></div>
+          <div class="ceo-facts">
+            <div><span>나이</span><b>29세</b></div>
+            <div><span>전공</span><b>서비스경영 · 행동경제학</b></div>
+            <div><span>이력</span><b>대연호텔 전략기획실</b></div>
+          </div>
         </div>
       </div>
     </div>
