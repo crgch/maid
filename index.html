@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>MAID — 당신의 집에, 당신만을 위한 생활을</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Song+Myung&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  /* ── true monotone · black / white / neutral grey ── */
+  --paper:#FFFFFF;
+  --paper-2:#F4F4F3;   /* light grey section */
+  --paper-3:#ECECEB;
+  --panel:#FFFFFF;
+  --ink:#0F0F0F;       /* near-black (text/primary) */
+  --ink-2:#1A1A1A;
+  --sub:#5C5C5C;       /* secondary text */
+  --faint:#9A9A9A;     /* muted */
+  --line:#E4E4E3;
+  --line-2:#EDEDEC;
+  --fill:#F0F0EF;      /* chip / tag */
+  --fill-2:#E6E6E5;
+  --dark:#111111;      /* dark bands */
+  --white:#FFFFFF;
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 12px 34px -16px rgba(0,0,0,.18);
+  --shadow-lg:0 40px 80px -32px rgba(0,0,0,.45);
+  --sans:'Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
+  --serif:'Song Myung','Gowun Batang',serif;
+  --r:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;letter-spacing:-.01em;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.serif{font-family:var(--serif)}
+.eyebrow{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--faint);font-weight:600}
+.mono{font-variant-numeric:tabular-nums}
+
+/* ===== nav ===== */
+header.nav{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.9);backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:30px;height:66px}
+.brand{font-family:var(--serif);font-size:25px;letter-spacing:.44em;padding-left:.44em;color:var(--ink);white-space:nowrap;background:none}
+.nav-links{display:flex;gap:4px;margin-left:6px}
+.nav-links a{font-size:14.5px;color:var(--sub);font-weight:500;transition:color .2s;position:relative;padding:8px 12px;border-radius:8px}
+.nav-links a:hover{color:var(--ink)}
+.nav-links a.active{color:var(--ink);font-weight:600}
+.nav-links a.active::after{content:"";position:absolute;left:12px;right:12px;bottom:-19px;height:2px;background:var(--ink)}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:999px;font-size:14px;font-weight:600;transition:transform .15s ease,box-shadow .2s ease,background .2s ease,color .2s,border-color .2s;white-space:nowrap}
+.btn:active{transform:translateY(1px)}
+.btn-ghost{color:var(--sub)}
+.btn-ghost:hover{color:var(--ink)}
+.btn-solid{background:var(--ink);color:var(--white);box-shadow:0 10px 22px -12px rgba(0,0,0,.7)}
+.btn-solid:hover{background:#000}
+.btn-line{border:1px solid var(--ink);background:transparent;color:var(--ink)}
+.btn-line:hover{background:var(--ink);color:var(--white)}
+.hamb{display:none;flex-direction:column;gap:5px;padding:8px}
+.hamb span{width:22px;height:2px;background:var(--ink);border-radius:2px;transition:.25s}
+.hamb.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamb.open span:nth-child(2){opacity:0}
+.hamb.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{position:fixed;inset:66px 0 0;z-index:55;background:var(--paper);padding:22px 24px;display:none;flex-direction:column;gap:2px;overflow-y:auto}
+.mobile-menu.show{display:flex}
+.mobile-menu a{padding:15px 4px;font-size:18px;font-weight:600;border-bottom:1px solid var(--line-2)}
+.mobile-menu .btn{margin-top:16px}
+
+/* ===== page system ===== */
+.page{display:none}
+.page.active{display:block;animation:pgin .4s cubic-bezier(.2,.7,.2,1)}
+@keyframes pgin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.block{padding:80px 0}
+.block.tight{padding:60px 0}
+.grey{background:var(--paper-2)}
+.head{max-width:680px;margin-bottom:40px}
+.head.center{margin-left:auto;margin-right:auto;text-align:center}
+.head h2{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.6vw,40px);line-height:1.28;margin:14px 0 12px;letter-spacing:-.01em}
+.head p{color:var(--sub);font-size:15.5px;line-height:1.7}
+
+/* page hero band */
+.phero{border-bottom:1px solid var(--line);background:var(--paper);padding:56px 0 52px;position:relative;overflow:hidden}
+.phero .wrap{position:relative;z-index:1}
+.phero .crumb{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);font-weight:600}
+.phero h1{font-family:var(--serif);font-weight:400;font-size:clamp(32px,4.4vw,50px);line-height:1.2;margin:14px 0 14px;letter-spacing:-.02em}
+.phero p{color:var(--sub);font-size:16px;max-width:560px;line-height:1.75}
+.phero.dark{background:var(--dark);border-color:var(--dark);color:var(--white)}
+.phero.dark h1{color:var(--white)}
+.phero.dark p{color:rgba(255,255,255,.7)}
+.phero.dark .crumb{color:rgba(255,255,255,.45)}
+
+/* image placeholder / frame */
+.imgph{position:relative;background:var(--paper-2);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:grid;place-items:center}
+.imgph::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent 0 11px,rgba(15,15,15,.022) 11px 22px)}
+.imgph .ph-in{position:relative;text-align:center;padding:22px;color:var(--faint)}
+.imgph .ph-ico{width:34px;height:34px;margin:0 auto 10px;opacity:.5}
+.imgph .ph-tag{font-size:10px;letter-spacing:.24em;text-transform:uppercase;font-weight:700;color:var(--faint)}
+.imgph .ph-cap{font-size:12.5px;color:var(--sub);margin-top:6px;max-width:230px;line-height:1.5}
+.ar-wide{aspect-ratio:16/9}
+.ar-photo{aspect-ratio:4/5}
+.ar-sq{aspect-ratio:1/1}
+.ar-tall{aspect-ratio:3/4}
+
+/* ===== HOME hero ===== */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero::before{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(760px 420px at 86% -10%,rgba(15,15,15,.05),transparent 60%),linear-gradient(180deg,var(--paper),var(--paper-2))}
+.hero-in{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:66px 0 78px}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(38px,5.4vw,62px);line-height:1.16;letter-spacing:-.02em;margin:20px 0 22px}
+.hero h1 em{font-style:normal;background:linear-gradient(var(--ink),var(--ink)) 0 92%/100% 3px no-repeat;padding-bottom:2px}
+.hero-sub{font-size:17px;color:var(--sub);max-width:440px;line-height:1.72}
+.hero-cta{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.hero-stats{display:flex;gap:30px;margin-top:40px;padding-top:26px;border-top:1px solid var(--ink)}
+.hero-stats .n{font-family:var(--serif);font-size:29px;color:var(--ink);line-height:1}
+.hero-stats .l{font-size:12.5px;color:var(--faint);margin-top:7px}
+
+/* phone mockup */
+.phone-stage{display:flex;justify-content:center;perspective:1400px}
+.phone{width:296px;flex:0 0 296px;background:#0C0C0C;border-radius:42px;padding:11px;box-shadow:var(--shadow-lg);transform:rotateY(-13deg) rotateX(4deg) rotate(1deg);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.phone-stage:hover .phone{transform:rotateY(-6deg) rotateX(2deg)}
+.phone-scr{background:var(--paper);border-radius:32px;overflow:hidden;position:relative;height:592px}
+.notch{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:96px;height:24px;background:#0C0C0C;border-radius:0 0 16px 16px;z-index:3}
+.p-top{padding:34px 16px 10px;display:flex;align-items:center;justify-content:space-between}
+.p-brand{font-family:var(--serif);letter-spacing:.34em;color:var(--ink);font-size:16px;padding-left:.34em}
+.p-bell{width:30px;height:30px;border-radius:50%;background:var(--paper-2);border:1px solid var(--line);display:grid;place-items:center;font-size:13px}
+.p-greet{padding:8px 16px 4px}
+.p-greet h4{font-size:16px;font-weight:700}
+.p-greet p{font-size:11.5px;color:var(--faint)}
+.p-search{margin:10px 16px;height:38px;background:var(--paper-2);border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;gap:8px;padding:0 12px;font-size:12px;color:var(--faint)}
+.p-chips{display:flex;gap:6px;padding:2px 16px 10px;overflow:hidden}
+.p-chip{font-size:10.5px;padding:6px 11px;border-radius:999px;background:var(--paper-2);border:1px solid var(--line);white-space:nowrap;color:var(--sub)}
+.p-chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.p-card{margin:0 16px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;gap:11px;position:relative;box-shadow:0 6px 18px -12px rgba(0,0,0,.28)}
+.p-ribbon{position:absolute;top:10px;right:10px;font-size:9px;font-weight:700;color:#fff;background:var(--ink);padding:3px 8px;border-radius:6px}
+.p-av{width:60px;height:60px;border-radius:13px;overflow:hidden;flex:0 0 60px}
+.p-info{min-width:0;flex:1}
+.p-name{font-size:13.5px;font-weight:700;display:flex;align-items:center;gap:5px}
+.p-meta{font-size:10.5px;color:var(--faint);margin-top:1px}
+.p-tags{display:flex;gap:4px;margin-top:7px;flex-wrap:wrap}
+.p-tag{font-size:9px;padding:3px 7px;border-radius:6px;background:var(--fill);color:var(--ink);font-weight:600}
+.p-price{margin-top:8px;font-size:12px;font-weight:700;color:var(--ink)}
+.p-price s{color:var(--faint);font-weight:400;font-size:10px;margin-right:4px}
+.p-tabbar{position:absolute;bottom:0;left:0;right:0;height:58px;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line);display:flex}
+.p-tabbar div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:9px;color:var(--faint)}
+.p-tabbar div.act{color:var(--ink)}
+.p-tabbar b{font-size:15px;font-weight:400;line-height:1}
+
+/* intro grid */
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.cell{background:var(--panel);padding:28px 24px}
+.cell .ic{width:40px;height:40px;border-radius:11px;background:var(--ink);color:#fff;display:grid;place-items:center;margin-bottom:16px;font-size:18px}
+.cell h4{font-size:16px;font-weight:700;margin-bottom:7px}
+.cell p{font-size:13.5px;color:var(--sub);line-height:1.62}
+
+/* home feature split */
+.fsplit{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.fsplit h3{font-family:var(--serif);font-size:clamp(24px,3vw,32px);font-weight:400;line-height:1.3;margin-bottom:16px}
+.fsplit p{color:var(--sub);font-size:15px;line-height:1.8;margin-bottom:14px}
+.linkrow{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14.5px;border-bottom:1px solid var(--ink);padding-bottom:2px;margin-top:6px}
+
+/* home nav cards */
+.navcards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.navcard{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:28px 24px;text-align:left;transition:.22s;display:block}
+.navcard:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--ink)}
+.navcard .no{font-family:var(--serif);font-size:14px;color:var(--faint);letter-spacing:.1em}
+.navcard h4{font-size:19px;font-weight:700;margin:10px 0 8px}
+.navcard p{font-size:13.5px;color:var(--sub);line-height:1.6}
+.navcard .go{margin-top:16px;font-size:13px;font-weight:700;display:inline-flex;gap:6px}
+
+/* ===== company ===== */
+.ceo-grid{display:grid;grid-template-columns:320px 1fr;gap:40px;align-items:start}
+.ceo-photo{border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.ceo-cap{padding:16px 18px;background:var(--panel);border-top:1px solid var(--line)}
+.ceo-cap .nm{font-family:var(--serif);font-size:24px}
+.ceo-cap .rl{font-size:13px;color:var(--faint);font-weight:600;margin-top:2px}
+.ceo-cap .fx{margin-top:12px;display:flex;flex-direction:column;gap:7px}
+.ceo-cap .fx div{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;border-bottom:1px solid var(--line-2);padding-bottom:7px}
+.ceo-cap .fx .k{color:var(--faint)}.ceo-cap .fx .v{color:var(--ink);font-weight:600;text-align:right}
+.ceo-msg p{font-size:15.5px;color:var(--sub);line-height:1.9;margin-bottom:16px}
+.ceo-msg .sign{font-family:var(--serif);font-size:18px;color:var(--ink);margin-top:8px}
+.ceo-msg .sign small{display:block;font-family:var(--sans);font-size:12.5px;color:var(--faint);margin-top:3px}
+.pullquote{text-align:center;padding:52px 24px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.pullquote q{font-family:var(--serif);font-size:clamp(22px,3vw,34px);line-height:1.5}
+.pullquote .who{font-size:13px;color:var(--faint);margin-top:16px;letter-spacing:.04em}
+.creed{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.creed .c{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:28px 24px;text-align:center}
+.creed .c .no{font-size:11px;letter-spacing:.2em;color:var(--faint);font-weight:700}
+.creed .c h4{font-family:var(--serif);font-size:24px;margin:6px 0 10px}
+.creed .c p{font-size:13px;color:var(--sub);line-height:1.6}
+.principles{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:16px}
+.principles .pr{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px 22px 24px;display:flex;flex-direction:column;transition:.22s}
+.principles .pr:hover{border-color:var(--ink);transform:translateY(-3px);box-shadow:var(--shadow)}
+.principles .pr-ic{width:46px;height:46px;border-radius:12px;background:var(--fill);display:grid;place-items:center;color:var(--ink);margin-bottom:16px}
+.principles .pr-ic svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.principles .no{font-size:11px;letter-spacing:.18em;color:var(--faint);font-weight:700}
+.principles h5{font-size:15px;font-weight:700;margin:6px 0 7px}
+.principles p{font-size:12.5px;color:var(--sub);line-height:1.55}
+
+/* timeline */
+.timeline{position:relative;max-width:760px;margin:0 auto;padding-left:26px}
+.timeline::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:1px;background:var(--line)}
+.tl{position:relative;padding:0 0 26px 24px}
+.tl:last-child{padding-bottom:0}
+.tl::before{content:"";position:absolute;left:-25px;top:5px;width:11px;height:11px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
+.tl.big::before{background:var(--ink)}
+.tl .d{font-family:var(--serif);font-size:15px;color:var(--faint);letter-spacing:.03em}
+.tl .t{font-size:14.5px;color:var(--ink);font-weight:600;margin-top:2px}
+
+/* maid cafe */
+.cafe{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;margin-top:40px;padding-top:40px;border-top:1px solid var(--line)}
+.cafe h3{font-family:var(--serif);font-size:clamp(24px,3vw,31px);font-weight:400;line-height:1.32;margin:12px 0 14px}
+.cafe .lead{color:var(--sub);font-size:15px;line-height:1.85;margin-bottom:6px}
+.cafe-facts{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.cafe-facts span{font-size:12.5px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;color:var(--sub)}
+.cafe-facts span b{color:var(--ink);font-weight:700;margin-right:7px}
+.cafe .fine{font-size:12.5px;color:var(--faint);line-height:1.7}
+
+/* uniform */
+.uni-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.uni-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:28px;display:flex;gap:22px;align-items:flex-start}
+.uni-fig{flex:0 0 92px;width:92px}
+.uni-card h4{font-size:16px;font-weight:700;margin-bottom:12px}
+.uni-card ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.uni-card li{font-size:13px;color:var(--sub);display:flex;gap:8px;align-items:flex-start;line-height:1.45}
+.uni-card li::before{content:"";flex:0 0 5px;width:5px;height:5px;border-radius:50%;background:var(--ink);margin-top:7px}
+.uni-quote{margin-top:16px;background:var(--dark);color:#fff;border-radius:var(--r);padding:26px 30px;font-family:var(--serif);font-size:clamp(17px,2vw,22px);line-height:1.6}
+.uni-quote .who{font-family:var(--sans);font-size:12.5px;color:rgba(255,255,255,.55);margin-top:12px}
+.dept{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:24px 28px}
+.dept h5{font-size:13px;font-weight:700;margin-bottom:14px}
+.dept-grid{display:flex;flex-wrap:wrap;gap:10px 22px}
+.dept-item{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--sub)}
+.dept-dot{width:12px;height:12px;border-radius:50%;border:1px solid rgba(0,0,0,.14);flex:0 0 12px}
+
+/* ===== service tiers ===== */
+.tiers{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tier{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:26px 22px 24px;display:flex;flex-direction:column;position:relative;transition:.25s}
+.tier:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--ink)}
+.tier .rank{font-size:11px;letter-spacing:.2em;color:var(--faint);font-weight:700}
+.tier h3{font-family:var(--serif);font-size:24px;font-weight:400;margin:6px 0 4px;letter-spacing:.04em}
+.tier .tag-desc{font-size:13px;color:var(--sub);min-height:40px}
+.tier ul{list-style:none;margin:18px 0 0;display:flex;flex-direction:column;gap:9px;flex:1}
+.tier li{font-size:13px;color:var(--ink);display:flex;gap:9px;align-items:flex-start;line-height:1.4}
+.tier li::before{content:"";flex:0 0 6px;width:6px;height:6px;border-radius:50%;background:var(--faint);margin-top:7px}
+.tier .foot{margin-top:20px;padding-top:16px;border-top:1px dashed var(--line);font-size:12px;color:var(--faint)}
+.tier.feature{background:var(--paper-2);border-color:var(--ink)}
+.tier.feature::after{content:"인기";position:absolute;top:20px;right:20px;font-size:10px;font-weight:700;color:#fff;background:var(--ink);padding:4px 10px;border-radius:999px;letter-spacing:.06em}
+.tier.dark{background:var(--dark);border-color:var(--dark);color:#fff}
+.tier.dark .rank{color:rgba(255,255,255,.5)}
+.tier.dark .tag-desc{color:rgba(255,255,255,.7)}
+.tier.dark li{color:rgba(255,255,255,.92)}
+.tier.dark li::before{background:rgba(255,255,255,.5)}
+.tier.dark .foot{color:rgba(255,255,255,.5);border-color:rgba(255,255,255,.18)}
+
+/* options */
+.opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.opt-box{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:28px}
+.opt-box h4{font-size:15px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:9px}
+.opt-box h4 .d{width:8px;height:8px;border-radius:2px;background:var(--ink)}
+.opt-tags{display:flex;flex-wrap:wrap;gap:8px}
+.opt-tags span{font-size:13px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;color:var(--sub);transition:.15s}
+.opt-tags span:hover{border-color:var(--ink);color:var(--ink);background:var(--fill)}
+.opt-disc{margin-top:22px;text-align:center;font-size:13px;color:var(--faint)}
+
+/* worldbuild split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.wb{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:30px}
+.wb h3{font-family:var(--serif);font-size:22px;font-weight:400;margin-bottom:6px}
+.wb>p{font-size:14px;color:var(--sub);margin-bottom:18px}
+.wb .row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line-2);font-size:13.5px}
+.wb .row:last-of-type{border-bottom:none}
+.wb .row .k{color:var(--sub)}.wb .row .v{color:var(--ink);font-weight:600;text-align:right}
+.wb.note{background:var(--paper-2)}
+.wb .fine{font-size:11.5px;color:var(--faint);margin-top:16px;line-height:1.6}
+.wb .rec{margin-top:16px;background:var(--paper);border-left:3px solid var(--ink);border-radius:8px;padding:15px 17px;font-family:var(--serif);font-size:14px;color:var(--ink);line-height:1.7}
+
+/* ===== marketplace ===== */
+.market-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-size:13px;font-weight:600;padding:9px 16px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--sub);transition:.18s}
+.chip:hover{border-color:var(--ink);color:var(--ink)}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.sort{margin-left:auto;font-size:13px;color:var(--sub);display:flex;align-items:center;gap:8px}
+.sort select{font-family:inherit;font-size:13px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.acard{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;text-align:left;position:relative;transition:.22s;display:flex;flex-direction:column}
+.acard:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--ink)}
+.acard-top{display:flex;gap:14px}
+.acard .av{width:76px;height:76px;border-radius:14px;overflow:hidden;flex:0 0 76px;background:var(--fill)}
+.acard .hd{min-width:0;flex:1}
+.acard .nm{font-size:17px;font-weight:700;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.badge{font-size:10px;font-weight:700;padding:2px 7px;border-radius:6px;letter-spacing:.02em}
+.badge.disc{background:var(--ink);color:#fff}
+.badge.prem{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.badge.live{background:#5C5C5C;color:#fff}
+.acard .mt{font-size:12.5px;color:var(--faint);margin-top:2px}
+.acard .rt{display:flex;align-items:center;gap:5px;margin-top:8px;font-size:12.5px}
+.star{color:var(--ink)}.rt .sep{color:var(--line)}.rt .re{color:var(--sub)}
+.acard .tg{display:flex;gap:5px;flex-wrap:wrap;margin-top:14px}
+.tg span{font-size:11px;padding:4px 9px;border-radius:7px;background:var(--fill);color:var(--ink);font-weight:600}
+.acard .intro-txt{font-size:12.5px;color:var(--sub);margin-top:13px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.acard .pr{margin-top:14px;padding-top:14px;border-top:1px solid var(--line-2);display:flex;align-items:flex-end;justify-content:space-between}
+.acard .pr .amt{font-size:18px;font-weight:800}
+.acard .pr .amt s{font-size:12px;color:var(--faint);font-weight:400;margin-right:6px}
+.acard .pr .amt small{font-size:12px;color:var(--faint);font-weight:500}
+.acard .pr .go{font-size:12px;color:var(--ink);font-weight:700}
+.disc-note{margin-top:12px;background:var(--fill);border-radius:10px;padding:9px 11px;font-size:11.5px;color:var(--sub);line-height:1.5}
+
+/* ===== license ===== */
+.lic-sub{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;padding:8px 16px;border-radius:999px;font-size:12.5px;font-weight:600;margin-bottom:8px;letter-spacing:.02em}
+.lic-sub b{font-family:var(--serif);letter-spacing:.14em;font-weight:400}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.step{background:var(--panel);padding:22px 20px}
+.step .no{font-family:var(--serif);font-size:15px;color:var(--faint);letter-spacing:.1em}
+.step h4{font-size:14.5px;font-weight:700;margin:8px 0 6px;line-height:1.3}
+.step p{font-size:12px;color:var(--sub);line-height:1.55}
+.step .en{display:block;font-size:10px;color:var(--faint);letter-spacing:.06em;margin-top:8px}
+.grades{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grade{background:var(--panel);border:1px solid var(--ink);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.grade .top{background:var(--ink);color:#fff;padding:20px 22px;display:flex;align-items:center;justify-content:space-between}
+.grade .top .code{font-family:var(--serif);font-size:30px;letter-spacing:.06em}
+.grade .top .en{font-size:11px;letter-spacing:.14em;color:rgba(255,255,255,.5);text-align:right}
+.grade .top .en b{display:block;color:#fff;font-size:13px;letter-spacing:.08em;font-weight:600;margin-bottom:2px}
+.grade .bd{padding:20px 22px;flex:1}
+.grade .bd>p{font-size:13px;color:var(--sub);margin-bottom:14px;line-height:1.6}
+.grade ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.grade li{font-size:12.5px;display:flex;gap:8px;align-items:flex-start;color:var(--ink)}
+.grade li::before{content:"—";color:var(--faint);flex:0 0 auto}
+.grade .asn{padding:14px 22px;border-top:1px solid var(--line-2);font-size:11.5px;color:var(--faint)}
+.badge-note{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:28px}
+.badge-note h4{font-size:15px;font-weight:700;margin-bottom:4px}
+.badge-note>p{font-size:13px;color:var(--sub);margin-bottom:18px}
+.badge-grid{display:flex;flex-wrap:wrap;gap:8px}
+.badge-grid span{font-size:12px;padding:8px 13px;border:1px solid var(--ink);border-radius:8px;color:var(--ink);font-weight:600}
+.badge-grid span small{color:var(--faint);font-weight:400;margin-left:6px}
+.renew{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.renew .lb{font-size:12px;color:var(--faint);margin-right:4px}
+.renew .st{font-size:11.5px;padding:5px 11px;border-radius:999px;background:var(--fill);color:var(--sub);font-weight:600}
+.renew .st.bad{background:var(--ink);color:#fff}
+.renew .fine{flex-basis:100%;font-size:11.5px;color:var(--faint);margin-top:4px;line-height:1.6}
+.renew .fine strong{color:var(--ink)}
+.cert-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center}
+
+/* ===== careers ===== */
+.care-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.care-grid h3{font-family:var(--serif);font-size:clamp(24px,3vw,32px);font-weight:400;line-height:1.35;margin-bottom:16px}
+.care-grid p{color:var(--sub);font-size:15px;line-height:1.85;margin-bottom:14px}
+.care-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+
+/* faq */
+.faq{max-width:820px;margin:0 auto}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.q-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:19px 22px;text-align:left;font-size:15.5px;font-weight:600}
+.q-btn .ic{flex:0 0 22px;color:var(--ink);transition:transform .25s;font-size:20px;line-height:1}
+.q.open .q-btn .ic{transform:rotate(45deg)}
+.q-body{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.q-body p{padding:0 22px 20px;font-size:14px;color:var(--sub);line-height:1.7}
+
+/* download */
+.dl-in{text-align:center;max-width:640px;margin:0 auto}
+.store{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.store a{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--ink);padding:11px 20px;border-radius:12px;color:var(--ink);transition:.2s}
+.store a:hover{background:var(--ink);color:#fff}
+.store a:hover svg path{fill:#fff}
+.store a b{font-size:15px;font-weight:700}
+.store a small{display:block;font-size:10px;opacity:.7}
+
+/* CTA band */
+.band{background:var(--dark);color:#fff;position:relative;overflow:hidden}
+.band-in{position:relative;padding:74px 24px;max-width:820px;margin:0 auto;text-align:center}
+.band .eyebrow{color:rgba(255,255,255,.5)}
+.band h2{font-family:var(--serif);font-weight:400;font-size:clamp(26px,3.6vw,40px);line-height:1.35;margin:14px 0 16px}
+.band p{color:rgba(255,255,255,.72);font-size:15.5px;margin-bottom:28px;line-height:1.75}
+.band .btn-solid{background:#fff;color:var(--ink)}
+.band .btn-solid:hover{background:#fff}
+.band .btn-line{border-color:rgba(255,255,255,.4);color:#fff}
+.band .btn-line:hover{background:#fff;color:var(--ink)}
+.band .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* footer */
+footer.ft{background:#0B0B0B;color:rgba(255,255,255,.6);padding:56px 0 120px;font-size:13px}
+@media(min-width:721px){footer.ft{padding-bottom:56px}}
+.ft-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.1)}
+.ft .brand{color:#fff;margin-bottom:14px;background:none}
+.ft-col h5{color:#fff;font-size:13px;font-weight:700;margin-bottom:14px}
+.ft-col a{display:block;padding:5px 0;color:rgba(255,255,255,.58);transition:.15s}
+.ft-col a:hover{color:#fff}
+.ft-col a.dim:hover{color:rgba(255,255,255,.58)}
+.ft-fine{padding-top:26px;font-size:11.5px;color:rgba(255,255,255,.38);line-height:1.8}
+.ft-fine strong{color:rgba(255,255,255,.66);font-weight:600}
+
+/* tabbar */
+.tabbar{position:fixed;bottom:0;left:0;right:0;z-index:50;display:none;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:8px 0 calc(8px + env(safe-area-inset-bottom))}
+.tabbar-in{display:flex;padding:0 8px}
+.tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;color:var(--faint);font-weight:600}
+.tabbar a.active{color:var(--ink)}
+.tabbar a b{font-size:19px;font-weight:400;line-height:1}
+
+/* modal */
+.overlay{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.55);backdrop-filter:blur(4px);display:none;align-items:flex-end;justify-content:center}
+.overlay.show{display:flex}
+@media(min-width:721px){.overlay{align-items:center}}
+.modal{background:var(--paper);width:100%;max-width:560px;max-height:92vh;overflow-y:auto;border-radius:22px 22px 0 0;box-shadow:var(--shadow-lg);transform:translateY(24px);transition:.3s}
+.overlay.show .modal{transform:none}
+@media(min-width:721px){.modal{border-radius:22px}}
+.m-hero{background:var(--ink);padding:26px 24px 22px;color:#fff;position:relative;border-radius:22px 22px 0 0}
+.m-close{position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:18px;display:grid;place-items:center}
+.m-close:hover{background:rgba(255,255,255,.26)}
+.m-top{display:flex;gap:16px;align-items:center}
+.m-av{width:88px;height:88px;border-radius:18px;overflow:hidden;flex:0 0 88px;border:2px solid rgba(255,255,255,.22)}
+.m-nm{font-family:var(--serif);font-size:27px}
+.m-mt{font-size:13px;color:rgba(255,255,255,.76);margin-top:3px}
+.m-badges{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.m-badges .badge{background:rgba(255,255,255,.14);color:#fff;border:none}
+.m-badges .badge.disc{background:#fff;color:var(--ink)}
+.m-body{padding:22px 24px 26px}
+.m-quote{font-size:14.5px;line-height:1.75;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--ink);border-radius:10px;padding:16px 18px;font-family:var(--serif)}
+.m-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:20px}
+.m-stat{background:var(--panel);padding:14px 6px;text-align:center}
+.m-stat .n{font-size:19px;font-weight:800;color:var(--ink)}
+.m-stat .n.hot{box-shadow:inset 0 -3px 0 var(--ink)}
+.m-stat .l{font-size:10.5px;color:var(--faint);margin-top:3px}
+.m-sec{margin-top:22px}
+.m-sec h5{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);font-weight:700;margin-bottom:11px}
+.m-tags{display:flex;flex-wrap:wrap;gap:7px}
+.m-tags span{font-size:12.5px;padding:6px 12px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--sub)}
+.m-reason{background:var(--fill);border-radius:12px;padding:14px 16px;font-size:12.5px;color:var(--sub);line-height:1.6}
+.m-reason ul{margin:8px 0 0 2px;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.m-reason li{font-size:11.5px;background:rgba(0,0,0,.07);padding:4px 9px;border-radius:6px;color:var(--ink)}
+.m-rec{background:var(--paper-2);border:1px dashed var(--ink);border-radius:12px;padding:16px 18px;font-size:13.5px;color:var(--ink);line-height:1.7;font-family:var(--serif)}
+.m-rev{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:13px 15px;margin-bottom:8px}
+.m-rev .h{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:var(--faint);margin-bottom:5px}
+.m-rev .h .st{color:var(--ink)}
+.m-rev p{font-size:13px;color:var(--ink);line-height:1.55}
+.m-price{display:flex;align-items:baseline;gap:10px;margin-top:22px}
+.m-price s{color:var(--faint);font-size:15px}.m-price .big{font-size:28px;font-weight:800}.m-price small{color:var(--faint);font-size:13px}
+.m-actions{display:flex;gap:10px;margin-top:16px}
+.m-actions .btn{flex:1;padding:15px}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%) translateY(20px);z-index:200;background:var(--ink);color:#fff;padding:13px 22px;border-radius:999px;font-size:13.5px;font-weight:600;opacity:0;pointer-events:none;transition:.3s;box-shadow:var(--shadow-lg);max-width:88vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* responsive */
+@media(max-width:1000px){.nav-links{gap:0}}
+@media(max-width:960px){
+  .hero-in{grid-template-columns:1fr;gap:36px}.phone-stage{order:-1}.phone{transform:none}
+  .grid4{grid-template-columns:1fr 1fr}
+  .ceo-grid{grid-template-columns:1fr;gap:26px}.ceo-photo{max-width:340px}
+  .creed{grid-template-columns:1fr}
+  .principles{grid-template-columns:1fr 1fr}
+  .tiers{grid-template-columns:1fr 1fr}
+  .grid{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .grades{grid-template-columns:1fr}
+  .uni-grid,.opt-grid,.split,.fsplit,.care-grid,.cert-grid,.cafe{grid-template-columns:1fr}
+  .cafe{gap:26px}
+  .navcards{grid-template-columns:1fr}
+  .ft-top{grid-template-columns:1fr 1fr}
+}
+@media(max-width:720px){
+  .wrap{padding:0 18px}
+  .nav-links,.nav-right .btn-ghost{display:none}
+  .hamb{display:flex;margin-left:auto}
+  .block{padding:54px 0}.hero-in{padding:36px 0 50px}
+  .hero-stats{gap:20px;flex-wrap:wrap}
+  .tabbar{display:block}
+  .sort{width:100%;margin-left:0}.sort select{margin-left:auto}
+  .uni-card{flex-direction:column}.uni-fig{width:80px;flex-basis:80px}
+}
+@media(max-width:520px){
+  .grid4,.tiers,.grid,.steps,.ft-top,.principles{grid-template-columns:1fr}
+  .m-stats{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="wrap nav-in">
+    <button class="brand" data-page="home">MAID</button>
+    <nav class="nav-links" id="navLinks">
+      <a data-page="company">회사소개</a>
+      <a data-page="service">서비스</a>
+      <a data-page="market">담당자</a>
+      <a data-page="license">자격제도</a>
+      <a data-page="careers">채용</a>
+      <a data-page="support">고객지원</a>
+    </nav>
+    <div class="nav-right">
+      <button class="btn btn-ghost" data-demo="로그인">로그인</button>
+      <button class="btn btn-solid" data-page="support">앱 다운로드</button>
+      <button class="hamb" id="hamb" aria-label="메뉴"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu" id="mmenu">
+  <a data-page="home">홈</a>
+  <a data-page="company">회사 소개</a>
+  <a data-page="service">서비스</a>
+  <a data-page="market">담당자 찾기</a>
+  <a data-page="license">MAID LICENSE 자격제도</a>
+  <a data-page="careers">채용</a>
+  <a data-page="support">고객지원 · FAQ</a>
+  <button class="btn btn-solid" data-page="support">앱 다운로드</button>
+</div>
+
+<main id="app">
+
+<!-- ============ HOME ============ -->
+<section class="page active" data-page="home">
+  <div class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <div class="eyebrow">My Assistant In Daily-life</div>
+        <h1>당신의 집에,<br><em>당신만을 위한</em> 생활을.</h1>
+        <p class="hero-sub">청소부터 식사, 일정 관리와 귀가 확인까지. MAID는 교육과 검증을 거친 전담 어시스턴트를 연결합니다. 프로필을 직접 확인하고, 원하는 시간에 예약하세요.</p>
+        <div class="hero-cta">
+          <button class="btn btn-solid" data-page="market">담당자 찾아보기</button>
+          <button class="btn btn-line" data-page="service">서비스 살펴보기</button>
+        </div>
+        <div class="hero-stats">
+          <div><div class="n mono">120만+</div><div class="l">누적 이용 가구</div></div>
+          <div><div class="n mono">4.86</div><div class="l">평균 만족도</div></div>
+          <div><div class="n mono">89%</div><div class="l">전담 재지명률</div></div>
+        </div>
+      </div>
+      <div class="phone-stage">
+        <div class="phone"><div class="phone-scr">
+          <div class="notch"></div>
+          <div class="p-top"><div class="p-brand">MAID</div><div class="p-bell">🔔</div></div>
+          <div class="p-greet"><h4>오늘도 편안한 하루 되세요.</h4><p>내 주변 담당자 · 서울 마포구</p></div>
+          <div class="p-search">🔍 지역 · 서비스 · 옵션으로 검색</div>
+          <div class="p-chips"><div class="p-chip on">전체</div><div class="p-chip">CARE</div><div class="p-chip">PREMIUM</div><div class="p-chip">옵션 할인</div></div>
+          <div class="p-card">
+            <div class="p-ribbon">옵션 할인</div>
+            <div class="p-av" id="phoneAv"></div>
+            <div class="p-info">
+              <div class="p-name">도지호 <span style="font-size:9px;font-weight:500;color:var(--faint)">22 · 男</span></div>
+              <div class="p-meta">STANDARD · CARE 가능 · 마포</div>
+              <div class="p-tags"><div class="p-tag">청소</div><div class="p-tag">세탁</div><div class="p-tag">식사보조</div></div>
+              <div class="p-price"><s>26,000</s>12,000원 <span style="font-size:10px;color:var(--faint);font-weight:400">/시간</span></div>
+            </div>
+          </div>
+          <div class="p-tabbar"><div class="act"><b>⌂</b>홈</div><div><b>◇</b>담당자</div><div><b>▤</b>예약</div><div><b>♡</b>찜</div><div><b>◔</b>마이</div></div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="wrap">
+      <div class="head center reveal">
+        <div class="eyebrow">What is MAID</div>
+        <h2>단순한 가사 대행이 아닙니다.</h2>
+        <p>세탁, 요리, 장보기, 반려동물 돌봄, 생활 습관 관리, 귀가 확인까지 — 고객의 생활 전반을 이해하고 지원하는 프리미엄 생활 관리 플랫폼입니다.</p>
+      </div>
+      <div class="grid4 reveal">
+        <div class="cell"><div class="ic">⌂</div><h4>생활 전반 지원</h4><p>청소·세탁·요리를 넘어 일정 관리와 감정 케어까지, 하루의 흐름을 함께 관리합니다.</p></div>
+        <div class="cell"><div class="ic">▤</div><h4>프로필 직접 선택</h4><p>담당자의 경력, 만족도, 재지명률, 이용 금액을 비교해 직접 고를 수 있습니다.</p></div>
+        <div class="cell"><div class="ic">◷</div><h4>원하는 시간에</h4><p>배달 앱처럼 간단하게. 원하는 시간과 서비스에 맞춰 바로 예약합니다.</p></div>
+        <div class="cell"><div class="ic">✓</div><h4>검증된 담당자</h4><p>모든 담당자는 MAID 교육과 자격 인증을 거쳐 배정됩니다.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block grey">
+    <div class="wrap">
+      <div class="fsplit">
+        <div class="reveal">
+          <div class="imgph ar-wide"><div class="ph-in"><svg class="ph-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M3 17l5-4 4 3 3-2 6 5"/></svg><div class="ph-tag">Image · 16:9</div><div class="ph-cap">생활 관리 현장 — 정돈된 거실에서 응대하는 담당자</div></div></div>
+        </div>
+        <div class="reveal">
+          <h3>보이지 않던 노동에<br>이름을 붙였습니다.</h3>
+          <p>가사노동은 손을 움직이는 시간만으로 이루어지지 않습니다. 무엇이 필요한지 발견하고, 무엇을 먼저 해야 하는지 판단하며, 같은 문제가 반복되지 않도록 생활 구조를 바꾸는 과정이 필요합니다.</p>
+          <p>MAID는 이를 <strong>기획노동</strong>과 <strong>설계노동</strong>이라 부르며, 청소 결과뿐 아니라 그 결과를 만든 관찰·판단·기억·책임까지 노동으로 기록합니다.</p>
+          <button class="linkrow" data-page="company">회사 이야기 보기 →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="wrap">
+      <div class="head reveal">
+        <div class="eyebrow">Explore</div>
+        <h2>무엇이 궁금하세요?</h2>
+      </div>
+      <div class="navcards reveal">
+        <button class="navcard" data-page="service"><div class="no">01 / SERVICE</div><h4>서비스 등급</h4><p>STANDARD부터 상주형 LIVE-IN까지, 생활에 필요한 만큼 선택하세요.</p><div class="go">보기 →</div></button>
+        <button class="navcard" data-page="license"><div class="no">02 / LICENSE</div><h4>MAID 자격제도</h4><p>8단계 인증 절차와 M1·M2·M3 등급으로 검증된 담당자.</p><div class="go">보기 →</div></button>
+        <button class="navcard" data-page="careers"><div class="no">03 / CAREERS</div><h4>채용</h4><p>누구나 지원할 수 있지만, 누구나 MAID가 되는 것은 아닙니다.</p><div class="go">보기 →</div></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="band-in reveal">
+      <div class="eyebrow">Download</div>
+      <h2>당신의 시간을 이해하는 사람을 만나세요.</h2>
+      <p>지금 앱을 내려받고, 내 주변 담당자를 확인해 보세요.</p>
+      <div class="cta"><button class="btn btn-solid" data-page="market">담당자 둘러보기</button><button class="btn btn-line" data-page="support">앱 다운로드</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMPANY ============ -->
+<section class="page" data-page="company">
+  <div class="phero"><div class="wrap">
+    <div class="crumb">Company</div>
+    <h1>생활에는 기준이 필요합니다.</h1>
+    <p>메이드라이프 주식회사는 가사노동을 호의가 아닌 전문 서비스로 설계합니다. 2023년 성수동에서 시작해, 검증된 기준을 모든 집에 제공합니다.</p>
+  </div></div>
+
+  <div class="block">
+    <div class="wrap">
+      <div class="ceo-grid reveal">
+        <div class="ceo-photo">
+          <div class="imgph ar-photo"><div class="ph-in"><svg class="ph-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><div class="ph-tag">Photo · 4:5</div><div class="ph-cap">대표이사 차서린 — 흰색 메이드형 유니폼 · 흑백</div></div></div>
+          <div class="ceo-cap">
+            <div class="nm">차서린</div>
+            <div class="rl">대표이사 · Founder</div>
+            <div class="fx">
+              <div><span class="k">나이</span><span class="v">29세</span></div>
+              <div><span class="k">전공</span><span class="v">서비스경영 · 행동경제학</span></div>
+              <div><span class="k">이력</span><span class="v">대연호텔 전략기획실</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="ceo-msg">
+          <div class="eyebrow" style="margin-bottom:14px">Message from the CEO</div>
+          <p>집은 가장 개인적인 공간이지만, 그동안 가사 서비스는 가장 불분명한 방식으로 제공되어 왔습니다. 담당자의 경험과 감각에 따라 결과가 달라졌고, 이용자와 담당자 모두 서로를 신뢰할 기준이 부족했습니다.</p>
+          <p>MAID는 청소·세탁·식사 준비뿐 아니라, 한 사람의 생활이 안정적으로 유지되는 모든 과정을 전문 서비스로 설계합니다. 모든 담당자는 교육과 검증을 거치며, 업무 과정은 기록되고 개선됩니다. 누군가의 집에 들어간다는 것은 그 사람의 생활을 책임진다는 뜻입니다.</p>
+          <p>저는 진정한 가사도우미는 MAID여야만 한다고 믿습니다. 그것은 복장이나 호칭이 아니라, 고객이 안심하고 자신의 생활을 맡길 수 있는 하나의 기준을 의미합니다.</p>
+          <div class="sign">차서린<small>메이드라이프 주식회사 대표이사</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap"><div class="pullquote reveal"><q>진정한 가사도우미는 MAID여야만 합니다.</q><div class="who">— 차서린, 언론 인터뷰 중</div></div></div>
+
+  <div class="block">
+    <div class="wrap">
+      <div class="head center reveal"><div class="eyebrow">Creed</div><h2>정확하게. 다정하게. 끝까지.</h2></div>
+      <div class="creed reveal">
+        <div class="c"><div class="no">CREED 01</div><h4>정확하게</h4><p>고객의 생활은 추측으로 관리하지 않습니다. 확인하고 기록하며 정해진 기준에 따라 수행합니다.</p></div>
+        <div class="c"><div class="no">CREED 02</div><h4>다정하게</h4><p>정확함만으로는 완성되지 않습니다. 고객이 불편함을 느끼지 않는 방식으로 접근하고 응대합니다.</p></div>
+        <div class="c"><div class="no">CREED 03</div><h4>끝까지</h4><p>문제가 생겨도 담당자의 업무는 끝나지 않습니다. 해결과 보고, 후속 조치까지 책임집니다.</p></div>
+      </div>
+      <div class="principles reveal">
+        <div class="pr"><div class="pr-ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div><div class="no">원칙 01</div><h5>먼저 발견한다</h5><p>요청 전에 생활 속 불편을 찾아냅니다.</p></div>
+        <div class="pr"><div class="pr-ic"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h7M9 16h5"/></svg></div><div class="no">원칙 02</div><h5>정확히 기록한다</h5><p>기억이 아니라 기록에 의존합니다.</p></div>
+        <div class="pr"><div class="pr-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.4l2.6 2.6 4.8-5.2"/></svg></div><div class="no">원칙 03</div><h5>조용히 해결한다</h5><p>일상을 방해하지 않고 처리합니다.</p></div>
+        <div class="pr"><div class="pr-ic"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.7-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.3-7 10-7 10z"/></svg></div><div class="no">원칙 04</div><h5>감정을 관리한다</h5><p>개인 사정이 품질에 닿지 않게 합니다.</p></div>
+        <div class="pr"><div class="pr-ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3"/><circle cx="16.6" cy="10.5" r="2.4"/><path d="M4 19c0-2.8 2.2-4.6 5-4.6s5 1.8 5 4.6"/><path d="M14.6 18.8c.2-2 1.4-3.3 3.5-3.3 1.9 0 3 1.4 3 3.3"/></svg></div><div class="no">원칙 05</div><h5>관계를 유지한다</h5><p>축적된 이해에서 서비스가 완성됩니다.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HQ -->
+  <div class="block grey">
+    <div class="wrap">
+      <div class="fsplit">
+        <div class="reveal">
+          <div class="eyebrow">Headquarters</div>
+          <h3 style="margin-top:12px">성수동 MAID LIFE CENTER</h3>
+          <p>서울특별시 성동구 성수동. 현장 담당자를 위한 교육원과 본사가 한 건물에 있습니다. 개발자·회계사·임원, 대표이사까지 모두 메이드복 또는 집사복을 착용합니다.</p>
+          <div class="wb" style="padding:0;border:none;background:none">
+            <div class="row"><span class="k">설립</span><span class="v">2023년 9월</span></div>
+            <div class="row"><span class="k">법인명</span><span class="v">메이드라이프 주식회사</span></div>
+            <div class="row"><span class="k">사업</span><span class="v">생활관리 중개 · 교육 인증</span></div>
+          </div>
+        </div>
+        <div class="reveal">
+          <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;border:1px solid var(--line);border-radius:var(--r);background:#fff">
+            <rect width="400" height="300" fill="#F4F4F3"/>
+            <rect x="118" y="40" width="164" height="222" fill="#fff" stroke="#0F0F0F" stroke-width="1.5"/>
+            <rect x="70" y="120" width="52" height="142" fill="#EDEDEC" stroke="#0F0F0F" stroke-width="1.5"/>
+            <rect x="278" y="96" width="52" height="166" fill="#EDEDEC" stroke="#0F0F0F" stroke-width="1.5"/>
+            <g fill="#0F0F0F">
+              <!-- window grid main -->
+              <g>
+                <rect x="132" y="60" width="18" height="14"/><rect x="160" y="60" width="18" height="14"/><rect x="188" y="60" width="18" height="14"/><rect x="216" y="60" width="18" height="14" opacity=".25"/><rect x="244" y="60" width="18" height="14"/>
+                <rect x="132" y="86" width="18" height="14" opacity=".25"/><rect x="160" y="86" width="18" height="14"/><rect x="188" y="86" width="18" height="14"/><rect x="216" y="86" width="18" height="14"/><rect x="244" y="86" width="18" height="14" opacity=".25"/>
+                <rect x="132" y="112" width="18" height="14"/><rect x="160" y="112" width="18" height="14" opacity=".25"/><rect x="188" y="112" width="18" height="14"/><rect x="216" y="112" width="18" height="14"/><rect x="244" y="112" width="18" height="14"/>
+                <rect x="132" y="138" width="18" height="14"/><rect x="160" y="138" width="18" height="14"/><rect x="188" y="138" width="18" height="14" opacity=".25"/><rect x="216" y="138" width="18" height="14"/><rect x="244" y="138" width="18" height="14"/>
+                <rect x="132" y="164" width="18" height="14" opacity=".25"/><rect x="160" y="164" width="18" height="14"/><rect x="188" y="164" width="18" height="14"/><rect x="216" y="164" width="18" height="14" opacity=".25"/><rect x="244" y="164" width="18" height="14"/>
+              </g>
+            </g>
+            <rect x="176" y="214" width="48" height="48" fill="#0F0F0F"/>
+            <text x="200" y="30" text-anchor="middle" font-family="Song Myung, serif" font-size="15" letter-spacing="6" fill="#0F0F0F">MAID</text>
+            <line x1="40" y1="262" x2="360" y2="262" stroke="#0F0F0F" stroke-width="1.5"/>
+          </svg>
+        </div>
+      </div>
+      <div class="imgph ar-wide reveal" style="margin-top:16px"><div class="ph-in"><svg class="ph-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M3 17l5-4 4 3 3-2 6 5"/></svg><div class="ph-tag">Photo · 16:9</div><div class="ph-cap">본사 오피스 내부 — 유니폼을 입은 직원들이 근무하는 모습(흑백)</div></div></div>
+
+      <!-- MAID CAFE -->
+      <div class="cafe reveal">
+        <div>
+          <div class="eyebrow">MAID CAFE · 1F</div>
+          <h3>1층에서 먼저 만나는<br>MAID의 응대.</h3>
+          <p class="lead">성수동 MAID LIFE CENTER 1층에서는 누구나 MAID 서비스를 가볍게 경험할 수 있는 ‘메이드 카페’를 운영합니다. 계약 없이도 방문해, 실제 담당자의 응대와 서비스 분위기를 직접 느껴볼 수 있는 공간입니다.</p>
+          <div class="cafe-facts">
+            <span><b>위치</b>본사 1층</span>
+            <span><b>성격</b>서비스 간접 체험</span>
+            <span><b>운영</b>상주 소수 · 일정 교체</span>
+          </div>
+          <p class="fine">상주 직원은 소수이며, 대부분의 담당자는 현장 일정에 따라 교대로 근무합니다. 방문 시점에 따라 응대하는 담당자가 달라지며, 카페 근무 또한 정식 업무로 기록됩니다.</p>
+        </div>
+        <div class="imgph ar-photo"><div class="ph-in"><svg class="ph-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 8h13v5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M17 9h2.4a2 2 0 1 1 0 4H17"/><path d="M8 3v2M12 3v2"/><path d="M4 21h14"/></svg><div class="ph-tag">Photo · 4:5</div><div class="ph-cap">본사 1층 메이드 카페 내부 — 유니폼 담당자의 응대 장면(흑백)</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- history -->
+  <div class="block">
+    <div class="wrap">
+      <div class="head center reveal"><div class="eyebrow">History</div><h2>기업 연혁</h2></div>
+      <div class="timeline reveal">
+        <div class="tl big"><div class="d mono">2023. 09</div><div class="t">메이드라이프 주식회사 설립</div></div>
+        <div class="tl"><div class="d mono">2023. 11</div><div class="t">서울 강남 · 성동 지역 STANDARD 서비스 시작</div></div>
+        <div class="tl"><div class="d mono">2024. 03</div><div class="t">생활 기록 시스템 ‘라이프 로그’ 도입</div></div>
+        <div class="tl"><div class="d mono">2024. 08</div><div class="t">CARE 및 PREMIUM 서비스 출시</div></div>
+        <div class="tl big"><div class="d mono">2025. 01</div><div class="t">누적 가입자 50만 명 돌파</div></div>
+        <div class="tl"><div class="d mono">2025. 06</div><div class="t">MAID 전문 교육원 개원</div></div>
+        <div class="tl"><div class="d mono">2025. 10</div><div class="t">대연스마트홈과 생활 데이터 연동 협약</div></div>
+        <div class="tl big"><div class="d mono">2026. 02</div><div class="t">LIVE-IN 상주형 서비스 정식 출시</div></div>
+        <div class="tl"><div class="d mono">2026. 05</div><div class="t">전국 주요 광역시 서비스 확대</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- uniform -->
+  <div class="block grey">
+    <div class="wrap">
+      <div class="head reveal"><div class="eyebrow">Uniform</div><h2>모든 직원이 같은 기준을 입습니다.</h2><p>본사의 모든 직원은 직급과 부서에 관계없이 메이드복 또는 집사복을 착용합니다. 개발자·회계사·변호사·임원, 대표이사까지 예외가 없습니다.</p></div>
+      <div class="uni-grid reveal">
+        <div class="uni-card">
+          <div class="uni-fig"><svg viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg">
+            <path d="M40 34 L60 46 L80 34 L86 44 Q60 58 34 44Z" fill="#0F0F0F"/>
+            <path d="M46 30 L60 44 L74 30 L68 26 Q60 30 52 26Z" fill="#fff" stroke="#0F0F0F" stroke-width="1"/>
+            <path d="M40 40 Q30 96 26 140 L94 140 Q90 96 80 40 Q60 54 40 40Z" fill="#0F0F0F"/>
+            <path d="M46 66 L74 66 L80 140 L40 140Z" fill="#fff" stroke="#0F0F0F" stroke-width="1"/>
+            <rect x="40" y="62" width="40" height="7" rx="2" fill="#0F0F0F"/>
+            <path d="M56 46 L64 46 L62 56 L58 56Z" fill="#5C5C5C"/>
+          </svg></div>
+          <div><h4>본사 메이드 유니폼</h4><ul><li>검은색 또는 짙은 남색 재킷형 상의</li><li>흰색 칼라와 소매 장식</li><li>무릎 아래 길이의 치마 또는 정장 바지</li><li>부서 색상 리본·타이 · 사원 브로치</li></ul></div>
+        </div>
+        <div class="uni-card">
+          <div class="uni-fig"><svg viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg">
+            <path d="M38 40 Q30 92 30 140 L90 140 Q90 92 82 40 Q60 52 38 40Z" fill="#0F0F0F"/>
+            <path d="M50 40 L60 128 L70 40 Q60 48 50 40Z" fill="#fff"/>
+            <path d="M52 40 L60 66 L68 40 L64 122 L56 122Z" fill="#2A2A2A"/>
+            <path d="M40 34 L60 50 L80 34 L86 46 L74 40 L60 56 L46 40 L34 46Z" fill="#0F0F0F"/>
+            <path d="M57 48 L63 48 L66 74 L60 80 L54 74Z" fill="#5C5C5C"/>
+            <rect x="30" y="120" width="12" height="7" rx="2" fill="#fff" stroke="#0F0F0F" stroke-width="1"/>
+            <rect x="78" y="120" width="12" height="7" rx="2" fill="#fff" stroke="#0F0F0F" stroke-width="1"/>
+          </svg></div>
+          <div><h4>본사 집사 유니폼</h4><ul><li>몸에 맞는 검은색 재킷 · 흰색 셔츠</li><li>조끼 또는 웨이스트코트</li><li>부서별 타이</li><li>흰 장갑 또는 장갑형 사원 태그</li></ul></div>
+        </div>
+      </div>
+      <div class="uni-quote reveal">“직원에게 입으라고 하면서 대표는 정장을 입는다면, 그 순간부터 이 옷은 제복이 아니라 분장이 됩니다.”<div class="who">— 대표이사 차서린</div></div>
+      <div class="dept reveal">
+        <h5>부서별 포인트 색상 — 리본·타이 색으로 부서를 구분합니다</h5>
+        <div class="dept-grid">
+          <div class="dept-item"><span class="dept-dot" style="background:#C9A227"></span>경영진</div>
+          <div class="dept-item"><span class="dept-dot" style="background:#2A3B66"></span>현장운영팀</div>
+          <div class="dept-item"><span class="dept-dot" style="background:#D98AA6"></span>고객관리팀</div>
+          <div class="dept-item"><span class="dept-dot" style="background:#F4F4F3;border-color:#bbb"></span>교육인증팀</div>
+          <div class="dept-item"><span class="dept-dot" style="background:#2FA7A0"></span>기술개발팀</div>
+          <div class="dept-item"><span class="dept-dot" style="background:#6B2A5B"></span>법무·안전팀</div>
+          <div class="dept-item"><span class="dept-dot" style="background:#8FB94A"></span>인사팀</div>
+          <div class="dept-item"><span class="dept-dot" style="background:#C0392B"></span>홍보팀</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICE ============ -->
+<section class="page" data-page="service">
+  <div class="phero"><div class="wrap">
+    <div class="crumb">Service</div>
+    <h1>생활에 필요한 만큼,<br>딱 맞는 등급으로.</h1>
+    <p>기본 가사부터 상주형 생활 관리까지. 등급이 올라갈수록 담당자는 당신의 하루에 더 깊이 관여합니다.</p>
+  </div></div>
+
+  <div class="block">
+    <div class="wrap">
+      <div class="tiers reveal">
+        <div class="tier"><div class="rank">TIER 01</div><h3>STANDARD</h3><div class="tag-desc">일상에 필요한 기본 가사 업무.</div><ul><li>실내 청소 · 설거지</li><li>세탁 및 의류 정리</li><li>쓰레기 분리배출</li><li>기본 공간 정돈</li></ul><div class="foot">기본 유니폼 착용 · 사적 교류 최소화</div></div>
+        <div class="tier feature"><div class="rank">TIER 02</div><h3>CARE</h3><div class="tag-desc">가사에 생활 습관 관리를 더합니다.</div><ul><li>식사 준비 · 장보기</li><li>약 복용 · 기상/취침 알림</li><li>귀가 시간 확인</li><li>반려동물 · 식물 관리</li></ul><div class="foot">라이프 로그 기반 개인화 관리</div></div>
+        <div class="tier"><div class="rank">TIER 03</div><h3>PREMIUM</h3><div class="tag-desc">한 명의 전담이 취향에 맞춰.</div><ul><li>전담 담당자 지정</li><li>복장 · 호칭 · 응대 방식 설정</li><li>개인 일정 · 외출 준비</li><li>대화 및 감정 케어</li></ul><div class="foot">분위기에 맞춘 말투·복장 설정 가능</div></div>
+        <div class="tier dark"><div class="rank">TIER 04</div><h3>LIVE-IN</h3><div class="tag-desc">출퇴근형 또는 상주형 최상위 관리.</div><ul><li>아침부터 취침 전까지 지원</li><li>가사 · 일정 통합 관리</li><li>장기 식단 · 수면 관리</li><li>주거 공간 전반 관리</li></ul><div class="foot">현관 비밀번호 등 민감 정보 제공 동의 필요</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block grey">
+    <div class="wrap">
+      <div class="head reveal"><div class="eyebrow">In the field</div><h2>담당자의 하루</h2><p>MAID 담당자가 실제 가정에서 수행하는 업무의 일부입니다.</p></div>
+      <div class="navcards reveal">
+        <div class="imgph ar-wide"><div class="ph-in"><svg class="ph-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M3 17l5-4 4 3 3-2 6 5"/></svg><div class="ph-tag">Photo · 16:9</div><div class="ph-cap">청소 · 정리 현장</div></div></div>
+        <div class="imgph ar-wide"><div class="ph-in"><svg class="ph-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M3 17l5-4 4 3 3-2 6 5"/></svg><div class="ph-tag">Photo · 16:9</div><div class="ph-cap">식사 · 식단 준비</div></div></div>
+        <div class="imgph ar-wide"><div class="ph-in"><svg class="ph-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M3 17l5-4 4 3 3-2 6 5"/></svg><div class="ph-tag">Photo · 16:9</div><div class="ph-cap">일정 · 생활 관리</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="wrap">
+      <div class="head center reveal"><div class="eyebrow">Options</div><h2>필요한 것만, 원하는 만큼.</h2><p>서비스 등급과 별도로 스타일과 생활 관리 옵션을 추가할 수 있습니다.</p></div>
+      <div class="opt-grid reveal">
+        <div class="opt-box"><h4><span class="d"></span>스타일 옵션</h4><div class="opt-tags"><span>클래식 메이드복</span><span>집사복</span><span>기본 생활 유니폼</span><span>생활 한복</span><span>고객 지정 복장</span><span>지정 호칭 사용</span></div></div>
+        <div class="opt-box"><h4><span class="d"></span>생활 관리 옵션</h4><div class="opt-tags"><span>아침 기상 보조</span><span>취침 준비</span><span>식단 관리</span><span>외출 준비</span><span>소지품 점검</span><span>귀가 대기</span><span>일정 알림</span><span>장보기 동행</span><span>장기 전담 계약</span></div></div>
+      </div>
+      <p class="opt-disc reveal">모든 옵션은 생활 편의를 위한 연출 및 보조 서비스입니다. 연애 대행, 신체 접촉을 전제로 한 서비스와 성적인 요구는 약관상 금지됩니다.</p>
+    </div>
+  </div>
+
+  <div class="block grey">
+    <div class="wrap">
+      <div class="head reveal"><div class="eyebrow">How it works</div><h2>담당자 등록과 라이프 로그.</h2><p>MAID는 데이터를 기반으로 담당자 노출과 이용 금액을 자동 조정하며, 더 정확한 서비스를 위해 생활 정보를 기록합니다.</p></div>
+      <div class="split reveal">
+        <div class="wb">
+          <h3>담당자 등록 시스템</h3>
+          <p>다음 항목을 기준으로 프로필 노출 순위와 이용 금액이 자동 조정됩니다.</p>
+          <div class="row"><span class="k">고객 평점 · 재지명률</span><span class="v">노출 상승</span></div>
+          <div class="row"><span class="k">예약 취소 · 지각 · 파손</span><span class="v">노출 하락</span></div>
+          <div class="row"><span class="k">장기 계약 유지율</span><span class="v">승급 반영</span></div>
+          <div class="row"><span class="k">교육 과정 이수 여부</span><span class="v">등급 조건</span></div>
+          <p class="fine">평점과 재지명률이 높은 담당자는 PREMIUM 전담 인력으로 승급합니다. 경고가 누적되거나 장기간 배정되지 않은 담당자는 검색 결과 하단으로 이동합니다.</p>
+        </div>
+        <div class="wb note">
+          <h3>옵션 할인 상품</h3>
+          <p>일부 담당자는 일반 상품보다 낮은 가격의 옵션 할인 상품으로 등록됩니다.</p>
+          <div class="row"><span class="k">낮은 평점 · 지각/파손 이력</span><span class="v">할인 등록</span></div>
+          <div class="row"><span class="k">교육비 · 장비 대여료 체납</span><span class="v">할인 등록</span></div>
+          <div class="row"><span class="k">이전 고객 보상금 발생</span><span class="v">할인 등록</span></div>
+          <div class="rec">“약간의 실수까지 너그럽게 이해해 주실 고객님께 추천합니다. 일부 옵션 무료 제공 및 장기 계약 추가 할인이 적용됩니다.”</div>
+          <p class="fine">이용료가 낮고 선택 가능한 업무가 많습니다. 다만 할인된 이용료의 일부는 교육비·숙소비·장비 대여료와 보상금 상환에 사용됩니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MARKET ============ -->
+<section class="page" data-page="market">
+  <div class="phero"><div class="wrap">
+    <div class="crumb">Find your assistant</div>
+    <h1>내 주변, 지금 예약 가능한 담당자</h1>
+    <p>지역·서비스·평점·이용 금액을 비교해 직접 선택하세요. 카드를 누르면 상세 프로필을 확인할 수 있습니다.</p>
+  </div></div>
+  <div class="block">
+    <div class="wrap">
+      <div class="market-bar reveal">
+        <div class="chips" id="chips">
+          <button class="chip on" data-f="all">전체</button>
+          <button class="chip" data-f="STANDARD">STANDARD</button>
+          <button class="chip" data-f="CARE">CARE</button>
+          <button class="chip" data-f="PREMIUM">PREMIUM</button>
+          <button class="chip" data-f="LIVE-IN">LIVE-IN</button>
+          <button class="chip" data-f="discount">옵션 할인</button>
+        </div>
+        <div class="sort"><label for="sortSel">정렬</label>
+          <select id="sortSel"><option value="reco">추천순</option><option value="rate">평점 높은순</option><option value="price">이용료 낮은순</option><option value="renom">재지명률 높은순</option></select>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LICENSE ============ -->
+<section class="page" data-page="license">
+  <div class="phero dark"><div class="wrap">
+    <div class="crumb">MAID License</div>
+    <h1>누구나 시작할 수 있지만,<br>교육 없이 완성되지 않습니다.</h1>
+    <p>청소나 세탁 기술만으로는 타인의 생활을 맡을 수 없습니다. 공간과 습관을 분석하고, 업무 순서를 설계하며, 문제가 생기기 전에 대응할 수 있어야 정식 MAID로 인정됩니다.</p>
+  </div></div>
+
+  <div class="block">
+    <div class="wrap">
+      <div class="cert-grid reveal" style="margin-bottom:52px">
+        <div>
+          <div class="lic-sub">공인 생활설계사 · <b>Certified Lifestyle Architect</b></div>
+          <p style="color:var(--sub);font-size:15px;line-height:1.8;margin-top:14px">민간기업이 발급하는 자격이지만, MAID가 국내 가사 서비스 시장을 빠르게 장악하면서 업계에서는 사실상 표준 자격증으로 통용됩니다. 자격증에는 인증번호·등급·전문 분야·QR 인증 코드가 표시됩니다.</p>
+        </div>
+        <div>
+          <svg viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)">
+            <rect width="420" height="300" fill="#fff"/>
+            <rect x="14" y="14" width="392" height="272" fill="none" stroke="#0F0F0F" stroke-width="1"/>
+            <rect x="20" y="20" width="380" height="260" fill="none" stroke="#0F0F0F" stroke-width="2"/>
+            <text x="210" y="62" text-anchor="middle" font-family="Song Myung, serif" font-size="24" letter-spacing="10" fill="#0F0F0F">MAID LICENSE</text>
+            <line x1="150" y1="76" x2="270" y2="76" stroke="#0F0F0F" stroke-width="1"/>
+            <text x="210" y="100" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="10" letter-spacing="3" fill="#9A9A9A">CERTIFIED LIFESTYLE ARCHITECT</text>
+            <text x="210" y="140" text-anchor="middle" font-family="Song Myung, serif" font-size="34" fill="#0F0F0F">M1</text>
+            <text x="210" y="162" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="11" letter-spacing="2" fill="#5C5C5C">LIFE ARCHITECT</text>
+            <!-- seal -->
+            <circle cx="86" cy="214" r="30" fill="none" stroke="#0F0F0F" stroke-width="1.5"/>
+            <circle cx="86" cy="214" r="23" fill="none" stroke="#0F0F0F" stroke-width="1"/>
+            <text x="86" y="219" text-anchor="middle" font-family="Song Myung, serif" font-size="15" letter-spacing="2" fill="#0F0F0F">認證</text>
+            <!-- qr -->
+            <g fill="#0F0F0F" transform="translate(300,186)">
+              <rect x="0" y="0" width="56" height="56" fill="none" stroke="#0F0F0F" stroke-width="1"/>
+              <rect x="6" y="6" width="12" height="12"/><rect x="38" y="6" width="12" height="12"/><rect x="6" y="38" width="12" height="12"/>
+              <rect x="24" y="8" width="6" height="6"/><rect x="24" y="20" width="6" height="6"/><rect x="34" y="24" width="6" height="6"/><rect x="44" y="34" width="6" height="6"/><rect x="24" y="40" width="6" height="6"/><rect x="36" y="44" width="6" height="6"/><rect x="44" y="46" width="6" height="6"/>
+            </g>
+            <line x1="150" y1="238" x2="270" y2="238" stroke="#0F0F0F" stroke-width="1"/>
+            <text x="210" y="256" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="9" letter-spacing="1" fill="#9A9A9A">MAID LIFE Co., Ltd. · No. ML-2026-0417</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="head reveal" style="margin-bottom:24px"><div class="eyebrow">Process</div><h2>자격증 발급 절차</h2></div>
+      <div class="steps reveal">
+        <div class="step"><div class="no mono">01</div><h4>지원 · 신원 인증</h4><p>앱 또는 채용 사이트로 신청. 경력보다 생활 관찰력과 책임감을 봅니다.</p></div>
+        <div class="step"><div class="no mono">02</div><h4>생활감각 적성검사</h4><p>정답보다 무엇을 먼저 확인하는지, 우선순위를 어떻게 세우는지 평가합니다.</p></div>
+        <div class="step"><div class="no mono">03</div><h4>MAID 기본교육</h4><p>청소·세탁·위생·응대·라이프 로그까지. 실제 가정을 재현한 실습실에서 훈련합니다.</p></div>
+        <div class="step"><div class="no mono">04</div><h4>필기평가</h4><p>가사 지식보다 안전 규정과 서비스 판단에 중점을 둡니다.</p></div>
+        <div class="step"><div class="no mono">05</div><h4>실기평가</h4><p>가상 고객 프로필로 청소·세탁·식사·돌봄의 순서를 직접 설계합니다.<span class="en">LIFE SIMULATION TEST</span></p></div>
+        <div class="step"><div class="no mono">06</div><h4>현장 실습</h4><p>정식 MAID와 동행. 앱에 TRAINEE 표시가 붙고 단독 방문은 불가합니다.</p></div>
+        <div class="step"><div class="no mono">07</div><h4>최종 인터뷰</h4><p>지식이 아니라 직업관을 확인합니다. “당신이 생각하는 MAID는 무엇입니까?”</p></div>
+        <div class="step"><div class="no mono">08</div><h4>인증 · 흰 장갑 수여식</h4><p>인증서·사원 태그·흰 장갑 지급. “물건이 아니라 생활을 정리합니다.”</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block grey">
+    <div class="wrap">
+      <div class="head reveal"><div class="eyebrow">Grades</div><h2>자격 등급</h2></div>
+      <div class="grades reveal">
+        <div class="grade"><div class="top"><div class="code">M3</div><div class="en"><b>BASIC MAID</b>초급 자격</div></div><div class="bd"><p>기본 가사 업무를 단독으로 수행할 수 있는 자격.</p><ul><li>청소 · 세탁 · 설거지</li><li>공간 정리 · 쓰레기 배출</li><li>기본 장보기</li></ul></div><div class="asn">주로 STANDARD 서비스에 배정</div></div>
+        <div class="grade"><div class="top"><div class="code">M2</div><div class="en"><b>CARE MAID</b>중급 자격</div></div><div class="bd"><p>고객의 일정과 생활 습관을 함께 관리하는 자격.</p><ul><li>식사 준비 · 기상/취침 보조</li><li>약 복용 · 귀가 확인</li><li>반려동물 · 라이프 로그</li></ul></div><div class="asn">CARE 및 일부 PREMIUM 배정</div></div>
+        <div class="grade"><div class="top"><div class="code">M1</div><div class="en"><b>LIFE ARCHITECT</b>상급 자격</div></div><div class="bd"><p>생활 전체를 분석하고 장기 관리 계획을 세우는 자격.</p><ul><li>식단 · 수면 · 동선 재설계</li><li>다수 인력 업무 분배</li><li>LIVE-IN 전담 · 교육생 평가</li></ul></div><div class="asn">내부에서 ‘생활설계사’로 대우</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="wrap">
+      <div class="badge-note reveal">
+        <h4>전문 인증 배지</h4>
+        <p>기본 자격 외에 전문교육을 이수하면 프로필에 배지가 표시됩니다. 배지가 많을수록 검색 노출과 이용 단가가 올라갑니다.</p>
+        <div class="badge-grid">
+          <span>PET CARE<small>반려동물</small></span><span>CHILD CARE<small>아동</small></span><span>SENIOR CARE<small>고령자</small></span><span>CULINARY<small>식단</small></span><span>WARDROBE<small>의류</small></span><span>NIGHT CARE<small>야간·귀가</small></span><span>SMART HOME<small>스마트홈</small></span><span>EMOTIONAL CARE<small>정서</small></span><span>LIVE-IN<small>상주</small></span><span>CRISIS RESPONSE<small>응급</small></span>
+        </div>
+        <div class="renew">
+          <span class="lb">자격 상태</span>
+          <span class="st">정상</span><span class="st">주의</span><span class="st">재교육</span><span class="st">배정 제한</span><span class="st bad">자격 정지</span><span class="st bad">자격 취소</span>
+          <span class="fine">자격증은 영구가 아니며 2년마다 갱신 교육과 재평가를 받습니다. 자격이 정지되면 앱 검색 결과에서 사라지고, 재교육 대상자는 교육 연계 상품이나 <strong>옵션 할인 상품</strong>으로 전환될 수 있습니다.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CAREERS ============ -->
+<section class="page" data-page="careers">
+  <div class="phero"><div class="wrap">
+    <div class="crumb">Careers</div>
+    <h1>누구나 지원할 수 있지만,<br>누구나 MAID가 되는 것은 아닙니다.</h1>
+    <p>가사를 능숙하게 하지 못해도 괜찮습니다. 기술은 교육할 수 있습니다.</p>
+  </div></div>
+
+  <div class="block">
+    <div class="wrap">
+      <div class="care-grid reveal">
+        <div>
+          <h3>기술은 가르칠 수 있습니다.<br>책임감은 대신 만들 수 없습니다.</h3>
+          <p>담당자는 고객이 가장 경계해야 할 공간에 들어가고, 가장 사적인 습관을 접하게 됩니다. 그래서 MAID가 가장 먼저 확인하는 것은 청소 속도가 아닙니다.</p>
+          <p>약속을 지키는지, 기록을 정확히 남기는지, 자신의 행동에 책임질 수 있는지를 봅니다. 타인의 생활을 가볍게 생각하는 사람은 MAID가 될 수 없습니다.</p>
+          <div class="care-cta">
+            <button class="btn btn-solid" data-page="license">자격 취득 과정 보기</button>
+            <button class="btn btn-line" data-demo="채용 지원">지원 자격 안내</button>
+          </div>
+        </div>
+        <div class="imgph ar-tall"><div class="ph-in"><svg class="ph-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="9" cy="8" r="3"/><circle cx="16" cy="9" r="2.4"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><path d="M14 20c.2-2 1.6-3.4 4-3.4 2 0 3 1.4 3 3.4"/></svg><div class="ph-tag">Photo · 3:4</div><div class="ph-cap">유니폼을 입은 신규 MAID 담당자 · 흰 장갑 수여식</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block grey">
+    <div class="wrap">
+      <div class="head reveal"><div class="eyebrow">Academy</div><h2>MAID 아카데미</h2><p>모든 지원자는 생활감각 검사, 기본교육, 필기·실기평가, 현장실습을 거쳐 정식 자격을 취득합니다.</p></div>
+      <div class="opt-grid reveal">
+        <div class="imgph ar-wide"><div class="ph-in"><svg class="ph-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M3 17l5-4 4 3 3-2 6 5"/></svg><div class="ph-tag">Photo · 16:9</div><div class="ph-cap">교육원 실습실 — 실제 가정을 재현한 훈련 공간</div></div></div>
+        <div class="imgph ar-wide"><div class="ph-in"><svg class="ph-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M3 17l5-4 4 3 3-2 6 5"/></svg><div class="ph-tag">Photo · 16:9</div><div class="ph-cap">흰 장갑 수여식 · 인증서 수여 장면</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="band-in reveal">
+      <div class="eyebrow">Join us</div>
+      <h2>배우고, 설계하고, 책임진다.</h2>
+      <p>가사 경험이 없어도 시작할 수 있습니다. MAID 자격 취득 과정을 먼저 확인해 보세요.</p>
+      <div class="cta"><button class="btn btn-solid" data-page="license">자격제도 보기</button><button class="btn btn-line" data-demo="채용 지원">지금 지원하기</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SUPPORT ============ -->
+<section class="page" data-page="support">
+  <div class="phero"><div class="wrap">
+    <div class="crumb">Support</div>
+    <h1>고객지원</h1>
+    <p>자주 묻는 질문을 확인하고, 앱을 내려받아 바로 시작하세요.</p>
+  </div></div>
+
+  <div class="block">
+    <div class="wrap">
+      <div class="head center reveal"><div class="eyebrow">FAQ</div><h2>자주 묻는 질문</h2></div>
+      <div class="faq reveal" id="faqBox">
+        <div class="q"><button class="q-btn">담당자를 직접 선택할 수 있나요?<span class="ic">+</span></button><div class="q-body"><p>네. 지역, 이용 가능 시간, 업무 분야, 복장, 평점과 이용 금액을 비교해 직접 선택할 수 있습니다. 마음에 드는 담당자는 찜해 두었다가 재지명할 수 있습니다.</p></div></div>
+        <div class="q"><button class="q-btn">MAID 담당자는 어떤 검증을 거치나요?<span class="ic">+</span></button><div class="q-body"><p>모든 담당자는 생활감각 적성검사, 기본교육, 필기·실기평가, 현장 실습을 거쳐 MAID LICENSE 자격을 취득합니다. 자격은 M3·M2·M1 등급으로 나뉘며, 2년마다 갱신 교육과 재평가를 받습니다.</p></div></div>
+        <div class="q"><button class="q-btn">담당자가 집 비밀번호를 알게 되나요?<span class="ic">+</span></button><div class="q-body"><p>CARE 이상의 일부 서비스에서 고객 동의 후 전달할 수 있습니다. 원하지 않으시면 앱 내 일회용 출입 번호를 사용할 수 있습니다.</p></div></div>
+        <div class="q"><button class="q-btn">옵션 할인 상품은 왜 저렴한가요?<span class="ic">+</span></button><div class="q-body"><p>신규 담당자, 교육 과정 진행 중인 담당자, 또는 일부 서비스 이력이 있는 담당자를 할인된 가격으로 제공합니다. 이용료가 낮은 대신 선택 가능한 업무 범위가 넓은 경우가 많습니다.</p></div></div>
+        <div class="q"><button class="q-btn">본사 직원도 유니폼을 입나요?<span class="ic">+</span></button><div class="q-body"><p>네. 개발자·회계사·임원, 대표이사까지 직급과 부서에 관계없이 메이드복 또는 집사복을 착용합니다. “현장의 기준을 만드는 사람은 현장과 다른 옷을 입지 않는다”는 원칙 때문입니다.</p></div></div>
+        <div class="q"><button class="q-btn">사적인 만남이 가능한가요?<span class="ic">+</span></button><div class="q-body"><p>담당자와의 플랫폼 외 개인 연락, 금전 거래, 사적인 고용 계약은 약관상 금지됩니다. 연애 대행 및 신체 접촉을 전제로 한 요구 또한 제공되지 않습니다.</p></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block grey">
+    <div class="wrap dl-in reveal">
+      <div class="eyebrow">Download</div>
+      <h2 class="serif" style="font-size:clamp(26px,3.4vw,38px);font-weight:400;margin:14px 0 10px;line-height:1.3">당신의 시간을 이해하는 사람을 만나세요.</h2>
+      <p style="color:var(--sub);font-size:15.5px">지금 앱을 내려받고, 내 주변 담당자를 확인해 보세요.</p>
+      <div class="store">
+        <a href="#" class="lnk-block"><svg width="20" height="20" viewBox="0 0 24 24" fill="#0F0F0F"><path d="M17.05 12.5c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.19-1.73-1.36-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.84.86-3.6 2.18-1.53 2.66-.39 6.6 1.1 8.76.73 1.06 1.6 2.25 2.74 2.2 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.08 2.65-2.14.84-1.23 1.18-2.42 1.2-2.48-.03-.01-2.29-.88-2.31-3.49zM14.86 5.9c.6-.74 1.01-1.75.9-2.77-.87.04-1.94.59-2.57 1.32-.56.64-1.06 1.68-.93 2.67.97.08 1.97-.49 2.6-1.22z"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
+        <a href="#" class="lnk-block"><svg width="18" height="20" viewBox="0 0 24 24"><path d="M3.6 2.3c-.2.2-.32.53-.32.95v17.5c0 .42.12.75.33.95l.06.05L13.4 12v-.02L3.66 2.25l-.06.05z" fill="#0F0F0F"/><path d="M16.7 15.3l-3.3-3.3v-.02l3.3-3.3.08.05 3.9 2.22c1.12.63 1.12 1.67 0 2.31l-3.9 2.22-.08.02z" fill="#0F0F0F"/><path d="M16.78 15.28L13.4 12l-9.8 9.75c.37.4.98.44 1.67.06l11.5-6.53z" fill="#0F0F0F"/><path d="M16.78 8.72L5.27 2.19c-.69-.4-1.3-.34-1.67.06L13.4 12l3.38-3.28z" fill="#0F0F0F"/></svg><span><small>GET IT ON</small><b>Google Play</b></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-top">
+      <div>
+        <button class="brand" style="font-size:22px;letter-spacing:.4em;padding-left:.4em" data-page="home">MAID</button>
+        <p style="max-width:300px;line-height:1.7;margin-top:14px">메이드라이프 주식회사 · 당신의 집에, 당신만을 위한 생활을. 현대인의 일상을 관리하는 프리미엄 생활 관리 플랫폼.</p>
+      </div>
+      <div class="ft-col"><h5>회사</h5><a data-page="company">회사 소개</a><a data-page="company">대표 인사말</a><a data-page="company">연혁 · 유니폼</a><a data-page="careers">채용</a></div>
+      <div class="ft-col"><h5>서비스</h5><a data-page="service">서비스 등급</a><a data-page="market">담당자 찾기</a><a data-page="service">선택 옵션</a><a data-page="license">자격 인증제</a></div>
+      <div class="ft-col"><h5>고객지원</h5><a data-page="support">자주 묻는 질문</a><a data-page="support">앱 다운로드</a><a href="#" class="lnk-block dim">고객센터</a><a href="#" class="lnk-block dim">1:1 상담</a></div>
+    </div>
+    <div class="ft-fine">
+      <strong>MAID는 생활 관리 서비스를 중개하는 플랫폼입니다.</strong> 담당자는 독립된 개인사업자로서 서비스를 제공하며, 플랫폼은 고객과 담당자 사이의 직접적인 고용 관계를 보장하지 않습니다. 고객의 요청으로 수집된 생활 정보는 맞춤 서비스 제공과 분쟁 처리를 위해 사용될 수 있습니다.<br><br>
+      본 사이트는 창작(인터랙티브 픽션) 세계관을 위한 가상의 플랫폼이며 실제 서비스가 아닙니다. 등장하는 모든 인물은 성인입니다. © MAID LIFE Co., Ltd. — My Assistant In Daily-life.
+    </div>
+  </div>
+</footer>
+
+<!-- TABBAR -->
+<nav class="tabbar">
+  <div class="tabbar-in" id="tabbar">
+    <a data-page="home"><b>⌂</b>홈</a>
+    <a data-page="company"><b>◔</b>회사</a>
+    <a data-page="service"><b>▤</b>서비스</a>
+    <a data-page="market"><b>◇</b>담당자</a>
+    <a data-page="license"><b>✓</b>자격</a>
+  </div>
+</nav>
+
+<!-- MODAL -->
+<div class="overlay" id="overlay"><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- greyscale avatar generator (uniform collar) ---------- */
+function avatar(o){
+  const {skin='#D6D6D6',hair='#232323',style='neat',eyes='default',bg='#ECECEC',outfit='#0F0F0F',ribbon='#2A2A2A'}=o;
+  const hairPaths={
+    fluffy:`<path d="M22 52 Q14 30 30 20 Q34 8 60 8 Q86 8 90 20 Q106 30 98 52 Q94 40 86 40 Q88 30 80 26 Q70 34 60 30 Q50 34 40 26 Q32 30 34 40 Q26 40 22 52Z"/><circle cx="26" cy="46" r="5"/><circle cx="94" cy="46" r="5"/><circle cx="36" cy="24" r="6"/><circle cx="84" cy="24" r="6"/>`,
+    neat:`<path d="M24 50 Q22 22 60 20 Q98 22 96 50 Q92 34 60 32 Q28 34 24 50Z"/>`,
+    bob:`<path d="M22 56 Q20 24 60 22 Q100 24 98 56 L98 66 Q92 60 88 66 L88 44 Q60 36 32 44 L32 66 Q28 60 22 66Z"/>`,
+    short:`<path d="M26 46 Q26 22 60 22 Q94 22 94 46 Q86 32 60 32 Q34 32 26 46Z"/>`,
+    long:`<path d="M22 54 Q20 22 60 20 Q100 22 98 54 L98 92 Q90 86 88 92 L88 46 Q60 38 32 46 L32 92 Q30 86 22 92Z"/>`,
+    bun:`<circle cx="60" cy="16" r="10"/><path d="M26 48 Q26 24 60 24 Q94 24 94 48 Q86 34 60 34 Q34 34 26 48Z"/>`,
+    wavy:`<path d="M22 54 Q16 26 60 20 Q104 26 98 54 Q100 70 92 78 Q94 60 86 52 Q88 36 60 34 Q32 36 34 52 Q26 60 28 78 Q20 70 22 54Z"/>`
+  };
+  const eyeShape= eyes==='droopy'
+    ? `<path d="M44 60 Q49 66 55 61" stroke="#1A1A1A" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M65 61 Q71 66 76 60" stroke="#1A1A1A" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="49" cy="61" r="1.6" fill="#1A1A1A"/><circle cx="71" cy="61" r="1.6" fill="#1A1A1A"/>`
+    : `<circle cx="49" cy="59" r="3" fill="#1A1A1A"/><circle cx="71" cy="59" r="3" fill="#1A1A1A"/><circle cx="50" cy="58" r="1" fill="#fff"/><circle cx="72" cy="58" r="1" fill="#fff"/>`;
+  return `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+    <rect width="120" height="120" fill="${bg}"/>
+    <path d="M38 100 Q40 84 60 84 Q80 84 82 100 L82 120 L38 120Z" fill="${outfit}"/>
+    <rect x="52" y="76" width="16" height="14" rx="6" fill="${skin}"/>
+    <path d="M49 85 L60 96 L71 85 L66 82 Q60 85 54 82Z" fill="#FFFFFF"/>
+    <path d="M57 90 L63 90 L61 100 L59 100Z" fill="${ribbon}"/>
+    <circle cx="60" cy="90" r="2.2" fill="${ribbon}"/>
+    <ellipse cx="60" cy="58" rx="24" ry="26" fill="${skin}"/>
+    ${eyeShape}
+    <path d="M56 71 Q60 74 64 71" stroke="#8f8f8f" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <g fill="${hair}">${hairPaths[style]||hairPaths.neat}</g>
+  </svg>`;
+}
+
+/* ---------- data ---------- */
+const ASSISTANTS=[
+  {id:'jiho',name:'도지호',age:22,sex:'男',h:178,region:'마포',tiers:['STANDARD','CARE'],discount:true,rate:3.4,renom:97,price:12000,orig:26000,late:4,broke:2,
+   av:{skin:'#DcDcDc',hair:'#BdBdBd',style:'fluffy',eyes:'droopy',bg:'#E8E8E8',outfit:'#0F0F0F'},
+   tags:['청소','세탁','식사보조','생활정리'],
+   intro:'손이 조금 느리고 실수도 많지만, 그만큼 오래오래 곁에서 최선을 다하겠습니다. 부족한 저를 받아주시면 정말 감사하겠습니다…',feature:true},
+  {id:'seoha',name:'서하윤',age:27,sex:'女',h:166,region:'강남',tiers:['PREMIUM'],prem:true,rate:4.94,renom:91,price:48000,late:0,broke:0,
+   av:{skin:'#D2D2D2',hair:'#2A2A2A',style:'long',bg:'#E2E2E2',outfit:'#0F0F0F'},
+   tags:['전담','집사복','일정관리','감정케어'],intro:'취향과 생활 패턴을 세심히 읽어 하루가 자연스럽게 흐르도록 돕겠습니다. 신뢰를 최우선으로 생각합니다.'},
+  {id:'eden',name:'이든',age:30,sex:'男',h:181,region:'용산',tiers:['CARE'],rate:4.71,renom:80,price:29000,late:1,broke:0,
+   av:{skin:'#CFCFCF',hair:'#1C1C1C',style:'short',bg:'#E6E6E6',outfit:'#0F0F0F'},
+   tags:['요리','장보기','식단관리'],intro:'제철 재료로 준비하는 식사와 냉장고 관리가 전문입니다. 바쁜 하루의 끼니를 책임지겠습니다.'},
+  {id:'mirae',name:'정미래',age:25,sex:'女',h:161,region:'성동',tiers:['PREMIUM'],prem:true,rate:4.88,renom:86,price:42000,late:0,broke:1,
+   av:{skin:'#D6D6D6',hair:'#3A3A3A',style:'bob',bg:'#E9E9E9',outfit:'#0F0F0F'},
+   tags:['반려동물','전담','정리수납'],intro:'반려동물 돌봄 자격을 보유하고 있습니다. 아이들과 공간을 함께 세심하게 관리합니다.'},
+  {id:'taeo',name:'강태오',age:33,sex:'男',h:184,region:'서초',tiers:['LIVE-IN'],live:true,rate:4.79,renom:88,price:65000,late:0,broke:0,
+   av:{skin:'#C9C9C9',hair:'#141414',style:'neat',bg:'#E1E1E1',outfit:'#0F0F0F'},
+   tags:['상주형','수면관리','통합관리'],intro:'출퇴근형·상주형 모두 가능합니다. 아침부터 취침 전까지 생활 전반을 안정적으로 관리합니다.'},
+  {id:'yuha',name:'유하',age:23,sex:'女',h:159,region:'마포',tiers:['STANDARD'],rate:4.42,renom:61,price:19000,late:2,broke:0,
+   av:{skin:'#D9D9D9',hair:'#4A4A4A',style:'bun',bg:'#EAEAEA',outfit:'#0F0F0F'},
+   tags:['청소','정돈','신규'],intro:'꼼꼼함을 인정받아 시작한 신규 담당자입니다. 기본 가사를 정성껏 처리하겠습니다.'},
+  {id:'noah',name:'노아',age:28,sex:'男',h:176,region:'종로',tiers:['CARE'],rate:4.63,renom:74,price:27000,late:1,broke:1,
+   av:{skin:'#CCCCCC',hair:'#2E2E2E',style:'wavy',bg:'#E7E7E7',outfit:'#0F0F0F'},
+   tags:['기상보조','약알림','반려식물'],intro:'규칙적인 생활 리듬을 만드는 습관 관리가 강점입니다. 아침을 든든하게 열어드립니다.'},
+  {id:'rin',name:'린',age:26,sex:'女',h:170,region:'강남',tiers:['PREMIUM'],prem:true,rate:4.9,renom:84,price:45000,late:0,broke:0,
+   av:{skin:'#D4D4D4',hair:'#565656',style:'long',bg:'#E9E9E9',outfit:'#0F0F0F'},
+   tags:['전담','외출준비','쇼핑동행'],intro:'스타일과 일정을 함께 챙기는 전담 서비스에 특화되어 있습니다. 외출 준비까지 완벽하게.'},
+];
+
+const won=n=>n.toLocaleString('ko-KR');
+const grid=document.getElementById('grid');
+let curFilter='all', curSort='reco';
+function badgeFor(a){ if(a.discount)return '<span class="badge disc">옵션 할인</span>'; if(a.live)return '<span class="badge live">LIVE-IN</span>'; if(a.prem)return '<span class="badge prem">PREMIUM 전담</span>'; return ''; }
+function cardHTML(a){
+  const priceHTML=a.orig?`<span class="amt"><s>${won(a.orig)}</s>${won(a.price)}<small>원/시간</small></span>`:`<span class="amt">${won(a.price)}<small>원/시간</small></span>`;
+  return `<button class="acard" data-id="${a.id}"><div class="acard-top"><div class="av">${avatar(a.av)}</div><div class="hd"><div class="nm">${a.name} ${badgeFor(a)}</div><div class="mt">${a.age} · ${a.sex} · ${a.h}cm · ${a.region}</div><div class="rt"><span class="star">★</span> ${a.rate.toFixed(2)} <span class="sep">|</span> <span class="re">재지명 ${a.renom}%</span></div></div></div><div class="tg">${a.tags.map(t=>`<span>${t}</span>`).join('')}</div><div class="intro-txt">${a.intro}</div>${a.discount?'<div class="disc-note">약간의 실수까지 너그럽게 이해해 주실 고객님께 추천합니다.</div>':''}<div class="pr">${priceHTML}<span class="go">프로필 보기 →</span></div></button>`;
+}
+function applyFilter(l){ if(curFilter==='all')return l; if(curFilter==='discount')return l.filter(a=>a.discount); return l.filter(a=>a.tiers.includes(curFilter)); }
+function applySort(l){ const x=[...l]; if(curSort==='rate')x.sort((a,b)=>b.rate-a.rate); else if(curSort==='price')x.sort((a,b)=>a.price-b.price); else if(curSort==='renom')x.sort((a,b)=>b.renom-a.renom); else x.sort((a,b)=>(b.feature?1:0)-(a.feature?1:0)||b.renom-a.renom); return x; }
+function render(){
+  const list=applySort(applyFilter(ASSISTANTS));
+  grid.innerHTML=list.length?list.map(cardHTML).join(''):'<p style="grid-column:1/-1;text-align:center;color:var(--faint);padding:40px">해당 조건의 담당자가 없습니다.</p>';
+  grid.querySelectorAll('.acard').forEach(el=>el.addEventListener('click',()=>openModal(el.dataset.id)));
+}
+render();
+document.getElementById('phoneAv').innerHTML=avatar(ASSISTANTS[0].av);
+
+/* filter / sort */
+document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;document.querySelectorAll('#chips .chip').forEach(c=>c.classList.remove('on'));b.classList.add('on');curFilter=b.dataset.f;render();});
+document.getElementById('sortSel').addEventListener('change',e=>{curSort=e.target.value;render();});
+
+/* modal */
+const overlay=document.getElementById('overlay'), modal=document.getElementById('modal');
+function reviewsFor(a){
+  if(a.id==='jiho')return[{n:'익명 고객',s:'★★★☆☆',t:'실수는 정말 많은데… 이상하게 다음에도 또 부르게 됩니다. 뭐랄까, 없으면 허전해요.'},{n:'장기 계약 3개월',s:'★★★★★',t:'한 번 지호 씨를 쓰고 나니 다른 담당자를 못 쓰겠어요. 집이 늘 정돈돼 있고, 제 일정을 저보다 잘 압니다.'},{n:'익명 고객',s:'★★★★☆',t:'귀가하면 항상 현관에 마중 나와 있어요. 처음엔 놀랐는데 지금은 그게 제일 편합니다.'}];
+  return[{n:'익명 고객',s:'★★★★★',t:'요청 사항을 정확히 기억하고 처리해 주셔서 만족스럽습니다.'},{n:'재지명 고객',s:'★★★★★',t:'꾸준함이 최고의 장점. 믿고 맡길 수 있는 담당자입니다.'}];
+}
+function openModal(id){
+  const a=ASSISTANTS.find(x=>x.id===id);if(!a)return;
+  const reasons=a.discount?['교육비 미납','유니폼 대여료 체납','이전 고객 보상금 발생','지각 이력']:null;
+  const priceHTML=a.orig?`<s>${won(a.orig)}원</s><span class="big">${won(a.price)}원</span><small>/ 시간</small>`:`<span class="big">${won(a.price)}원</span><small>/ 시간</small>`;
+  modal.innerHTML=`<div class="m-hero"><button class="m-close" id="mClose" aria-label="닫기">✕</button><div class="m-top"><div class="m-av">${avatar(a.av)}</div><div><div class="m-nm">${a.name}</div><div class="m-mt">${a.age}세 · ${a.sex} · ${a.h}cm · 서울 ${a.region}</div><div class="m-badges">${badgeFor(a)||'<span class="badge">'+a.tiers[0]+'</span>'}${a.tiers.map(t=>`<span class="badge">${t}</span>`).join('')}</div></div></div></div>
+    <div class="m-body"><div class="m-quote">"${a.intro}"</div>
+    <div class="m-stats"><div class="m-stat"><div class="n">${a.rate.toFixed(1)}</div><div class="l">고객 평점</div></div><div class="m-stat"><div class="n ${a.renom>=95?'hot':''}">${a.renom}%</div><div class="l">재지명률</div></div><div class="m-stat"><div class="n">${a.late}회</div><div class="l">지각 이력</div></div><div class="m-stat"><div class="n">${a.broke}회</div><div class="l">파손 이력</div></div></div>
+    <div class="m-sec"><h5>가능 업무 · 옵션</h5><div class="m-tags">${a.tags.map(t=>`<span>${t}</span>`).join('')}${a.tiers.map(t=>`<span>${t} 등급</span>`).join('')}</div></div>
+    ${reasons?`<div class="m-sec"><h5>할인 등록 사유</h5><div class="m-reason">이 담당자는 옵션 할인 상품으로 등록되어 있습니다. 할인된 이용료의 일부는 아래 항목의 상환에 사용됩니다.<ul>${reasons.map(r=>`<li>${r}</li>`).join('')}</ul></div></div><div class="m-sec"><div class="m-rec">"약간의 실수까지 너그럽게 이해해 주실 고객님께 추천합니다. 일부 옵션 무료 제공 및 장기 계약 추가 할인이 적용됩니다."</div></div>`:''}
+    <div class="m-sec"><h5>고객 리뷰</h5>${reviewsFor(a).map(r=>`<div class="m-rev"><div class="h"><span>${r.n}</span><span class="st">${r.s}</span></div><p>${r.t}</p></div>`).join('')}</div>
+    <div class="m-price">${priceHTML}</div>
+    <div class="m-actions"><button class="btn btn-line" data-act="찜">♡ 찜하기</button><button class="btn btn-solid" data-act="예약">예약하기</button></div></div>`;
+  overlay.classList.add('show');document.body.style.overflow='hidden';
+  document.getElementById('mClose').addEventListener('click',closeModal);
+  modal.querySelectorAll('[data-act]').forEach(b=>b.addEventListener('click',()=>toast(`데모 환경입니다 · "${b.dataset.act}" 기능은 세계관용 목업이에요`)));
+  modal.scrollTop=0;
+}
+function closeModal(){overlay.classList.remove('show');document.body.style.overflow='';}
+overlay.addEventListener('click',e=>{if(e.target===overlay)closeModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+
+/* toast */
+let toastT;
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600);}
+document.querySelectorAll('.lnk-block').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();toast('세계관용 목업 · 준비 중인 페이지예요');}));
+document.querySelectorAll('[data-demo]').forEach(b=>b.addEventListener('click',()=>toast(`데모 환경입니다 · "${b.dataset.demo}"은(는) 세계관용 목업이에요`)));
+
+/* faq */
+document.getElementById('faqBox').addEventListener('click',e=>{const btn=e.target.closest('.q-btn');if(!btn)return;const q=btn.parentElement,body=q.querySelector('.q-body'),open=q.classList.contains('open');document.querySelectorAll('.q').forEach(x=>{x.classList.remove('open');x.querySelector('.q-body').style.maxHeight=null;});if(!open){q.classList.add('open');body.style.maxHeight=body.scrollHeight+'px';}});
+
+/* ---------- PAGE ROUTER ---------- */
+const pages=[...document.querySelectorAll('.page')];
+const PAGE_IDS=pages.map(p=>p.dataset.page);
+const navA=[...document.querySelectorAll('#navLinks a')];
+const tabA=[...document.querySelectorAll('#tabbar a')];
+function revealIn(page){ page.querySelectorAll('.reveal').forEach((el,i)=>{ el.classList.remove('in'); setTimeout(()=>el.classList.add('in'), 40+i*55); }); }
+function go(name,push=true){
+  if(!PAGE_IDS.includes(name)) name='home';
+  pages.forEach(p=>p.classList.toggle('active',p.dataset.page===name));
+  navA.forEach(a=>a.classList.toggle('active',a.dataset.page===name));
+  tabA.forEach(a=>a.classList.toggle('active',a.dataset.page===name));
+  const active=pages.find(p=>p.dataset.page===name);
+  if(active) revealIn(active);
+  window.scrollTo({top:0,behavior:'auto'});
+  if(push && location.hash!=='#'+name) history.pushState({page:name},'','#'+name);
+  hamb.classList.remove('open');mmenu.classList.remove('show');document.body.style.overflow='';
+}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-page]');if(!t)return;e.preventDefault();go(t.dataset.page);});
+window.addEventListener('popstate',()=>go((location.hash||'#home').slice(1),false));
+
+/* mobile menu */
+const hamb=document.getElementById('hamb'), mmenu=document.getElementById('mmenu');
+hamb.addEventListener('click',()=>{hamb.classList.toggle('open');mmenu.classList.toggle('show');document.body.style.overflow=mmenu.classList.contains('show')?'hidden':'';});
+
+/* init */
+go((location.hash||'#home').slice(1),false);
+</script>
+</body>
+</html>
